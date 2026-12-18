@@ -270,8 +270,15 @@ const Styles = () => (
     .profile-hi    { position: absolute; left: 50%; bottom: 12px; transform: translateX(-50%); padding: 2px 9px; border-radius: 999px;
                      background: rgba(11,15,14,.8); color: #6ee7b7; font-size: 12px; font-weight: 700; }
     /* JSON CSV card: promo video in a phone frame beside the animation */
-    .jcv-anim  { position: absolute; top: 0; bottom: 0; left: 0; right: 34%; }
-    .jcv-phone { position: absolute; top: 6%; bottom: 6%; right: 5%; aspect-ratio: 9 / 16; border-radius: 18px;
+    .jcv-stage  { position: absolute; inset: 0; }
+    .jcv-laptop { position: absolute; left: 6%; top: 11%; width: 72%; }
+    .jcv-screen { aspect-ratio: 16 / 10; border: 6px solid #1c1f22; border-bottom-width: 9px; border-radius: 10px 10px 0 0;
+                  overflow: hidden; background: #0b0f0e; box-shadow: 0 0 0 1px #2c3136; transition: box-shadow .3s; }
+    .group:hover .jcv-screen { box-shadow: 0 0 0 1px rgba(16,185,129,.6); }
+    .jcv-screen video { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .jcv-base   { height: 9px; margin: 0 -7%; border-radius: 0 0 10px 10px;
+                  background: linear-gradient(#3a3f44, #24282c); box-shadow: 0 10px 24px rgba(0,0,0,.5); }
+    .jcv-phone { position: absolute; top: 9%; bottom: 7%; right: 6%; aspect-ratio: 9 / 16; border-radius: 18px;
                  overflow: hidden; background: #0b0f0e; border: 3px solid #27272a;
                  box-shadow: 0 16px 40px rgba(0,0,0,.5); transition: border-color .3s; }
     .group:hover .jcv-phone { border-color: rgba(16,185,129,.6); }
@@ -305,9 +312,9 @@ const Styles = () => (
       .about-head { gap: 20px; }
       .profile-card { width: 112px; height: 112px; }
       .profile-hi   { font-size: 10px; bottom: 8px; }
-      /* the animation needs the full width, so phones get the promo on its own */
-      .jcv-anim  { display: none; }
-      .jcv-phone { right: 50%; transform: translateX(50%); }
+      .jcv-screen { border-width: 4px; border-bottom-width: 6px; border-radius: 7px 7px 0 0; }
+      .jcv-base   { height: 6px; }
+      .jcv-phone  { border-radius: 12px; border-width: 2px; }
     }
     /* the Store button is repeated in the hero, so it gives way first */
     @media (max-width: 420px) {
@@ -541,133 +548,6 @@ const Robot3D = () => {
 };
 
 /* ------------------------------------------------------------------
-   PROJECT 1 ANIMATION — raw rows in, parsed, matrix out.
------------------------------------------------------------------- */
-const GridConverterAnim = () => {
-  const rows = ["A1,B1,C1", "A2,B2,C2", "A3,B3,C3"];
-  const cells = ["A1", "B1", "C1", "A2", "B2", "C2", "A3", "B3", "C3"];
-  const steps = ["01 / INGEST RAW ROWS", "02 / PARSE IN-BROWSER", "03 / RENDER MATRIX"];
-
-  return (
-    <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 px-3 md:gap-5 md:px-6">
-      <div className="flex items-center justify-center gap-2 md:gap-7">
-        {/* raw input */}
-        <div className="flex flex-col gap-2">
-          {rows.map((r, i) => (
-            <div
-              key={r}
-              className="gc-row flex items-center gap-2 rounded-md border border-zinc-700 bg-zinc-900 px-2 py-1"
-              style={{ animationDelay: `${i * 0.16}s` }}
-            >
-              <span className="h-1.5 w-1.5 rounded-full bg-zinc-600" />
-              <span className="font-mono text-zinc-400" style={{ fontSize: 10 }}>{r}</span>
-            </div>
-          ))}
-        </div>
-
-        {/* parser */}
-        <div className="relative flex flex-col items-center">
-          <div className="relative h-12 w-8 overflow-hidden rounded-md border border-emerald-500/60 bg-emerald-500/10">
-            <div className="gc-scan absolute inset-x-0 h-1 bg-emerald-400" />
-          </div>
-          <div className="gc-flow mt-2 font-mono text-emerald-400" style={{ fontSize: 11 }}>→</div>
-        </div>
-
-        {/* matrix output */}
-        <div className="grid grid-cols-3 gap-1.5">
-          {cells.map((c, i) => (
-            <div
-              key={c}
-              className="gc-cell flex h-6 w-7 md:h-7 md:w-9 items-center justify-center rounded border border-emerald-500/50 bg-emerald-500/10 font-mono text-emerald-300"
-              style={{ animationDelay: `${i * 0.05}s`, fontSize: 9 }}
-            >
-              {c}
-            </div>
-          ))}
-        </div>
-      </div>
-
-      {/* stepped caption */}
-      <div className="relative h-4 w-full">
-        {steps.map((s, i) => (
-          <span
-            key={s}
-            className="cap absolute inset-x-0 text-center font-mono uppercase tracking-widest text-zinc-500"
-            style={{ animationDelay: `${i * 2}s`, fontSize: 9 }}
-          >
-            {s}
-          </span>
-        ))}
-      </div>
-    </div>
-  );
-};
-
-/* ------------------------------------------------------------------
-   PROJECT 2 ANIMATION — minified payload, validated, beautified.
------------------------------------------------------------------- */
-const JsonFormatterAnim = () => {
-  const pretty = [
-    { indent: 0, content: <><span className="text-emerald-400">{"{"}</span></> },
-    { indent: 1, content: <><span className="text-sky-300">"rows"</span><span className="text-zinc-500">: </span><span className="text-emerald-400">{"["}</span></> },
-    { indent: 2, content: <><span className="text-emerald-400">{"{ "}</span><span className="text-sky-300">"id"</span><span className="text-zinc-500">: </span><span className="text-amber-300">1</span><span className="text-zinc-500">, </span><span className="text-sky-300">"cell"</span><span className="text-zinc-500">: </span><span className="text-amber-300">"A1"</span><span className="text-emerald-400">{" }"}</span></> },
-    { indent: 1, content: <><span className="text-emerald-400">{"]"}</span><span className="text-zinc-500">,</span></> },
-    { indent: 1, content: <><span className="text-sky-300">"ok"</span><span className="text-zinc-500">: </span><span className="text-amber-300">true</span></> },
-    { indent: 0, content: <><span className="text-emerald-400">{"}"}</span></> },
-  ];
-  const steps = ["01 / PASTE PAYLOAD", "02 / VALIDATE SYNTAX", "03 / BEAUTIFY OUTPUT"];
-
-  return (
-    <div className="absolute inset-0 flex flex-col items-center justify-center px-4 md:px-6">
-      <div className="relative flex w-full max-w-xs items-center justify-center" style={{ height: 132 }}>
-        {/* minified, unreadable payload */}
-        <div className="jf-min absolute inset-x-0 flex items-center justify-center">
-          <div className="w-full truncate rounded-md border border-zinc-700 bg-zinc-900 px-3 py-2 font-mono text-zinc-500" style={{ fontSize: 10 }}>
-            {'{"rows":[{"id":1,"cell":"A1"}],"ok":true}'}
-            <span className="jf-caret text-emerald-400">▌</span>
-          </div>
-        </div>
-
-        {/* expanded, formatted output */}
-        <div className="absolute inset-x-0 top-0">
-          {pretty.map((line, i) => (
-            <div
-              key={i}
-              className="jf-line flex items-center font-mono leading-5"
-              style={{ animationDelay: `${i * 0.11}s`, paddingLeft: line.indent * 14, fontSize: 10 }}
-            >
-              <span className="mr-3 select-none text-zinc-700" style={{ fontSize: 9 }}>{i + 1}</span>
-              {line.content}
-            </div>
-          ))}
-        </div>
-
-        {/* validity badge */}
-        <div className="jf-badge absolute bottom-0 right-0 flex items-center gap-1.5 rounded-full border border-emerald-500/50 bg-emerald-500/10 px-2.5 py-1">
-          <svg className="h-3 w-3 text-emerald-400" fill="none" stroke="currentColor" strokeWidth="3" viewBox="0 0 24 24">
-            <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
-          </svg>
-          <span className="font-mono uppercase tracking-widest text-emerald-300" style={{ fontSize: 9 }}>Valid</span>
-        </div>
-      </div>
-
-      {/* stepped caption */}
-      <div className="relative mt-3 h-4 w-full">
-        {steps.map((s, i) => (
-          <span
-            key={s}
-            className="cap absolute inset-x-0 text-center font-mono uppercase tracking-widest text-zinc-500"
-            style={{ animationDelay: `${i * 2}s`, fontSize: 9 }}
-          >
-            {s}
-          </span>
-        ))}
-      </div>
-    </div>
-  );
-};
-
-/* ------------------------------------------------------------------
    KOZZYGAMES ANIMATION — the catalog, then a search that filters it.
 ------------------------------------------------------------------ */
 const GAMES = ["SNAKE", "TIC TAC TOE", "MAZE", "SPACE", "RUNNER", "+5 SOON"];
@@ -724,50 +604,6 @@ const KozzyGamesAnim = () => {
         ))}
       </div>
     </div>
-  );
-};
-
-/* ------------------------------------------------------------------
-   JSON CSV VISUALIZER — both tools live on one site (https://jsoncsvvisualizer.com),
-   so they share one card.
------------------------------------------------------------------- */
-const TOOLS = ["JSON ⇄ CSV", "JSON Formatter"];
-
-const ToolShowcase = () => {
-  const [active, setActive] = useState(0);
-
-  useEffect(() => {
-    // 9s ≈ one and a half loops of the 6s animations, so neither gets cut
-    // off mid-cycle every time
-    const id = setInterval(() => setActive((n) => (n + 1) % TOOLS.length), 9000);
-    return () => clearInterval(id);
-  }, []);
-
-  return (
-    <>
-      <div className="absolute z-10 flex gap-2" style={{ top: 16, left: 16 }}>
-        {TOOLS.map((label, n) => (
-          <span
-            key={label}
-            className={`font-mono uppercase tracking-widest rounded-full border transition-colors duration-500 ${
-              n === active
-                ? "border-emerald-500/60 bg-emerald-500/10 text-emerald-300"
-                : "border-zinc-800 text-zinc-600"
-            }`}
-            style={{ fontSize: 9, padding: "3px 9px" }}
-          >
-            {label}
-          </span>
-        ))}
-      </div>
-
-      <div className="absolute inset-0 transition-opacity duration-700" style={{ opacity: active === 0 ? 1 : 0 }}>
-        <GridConverterAnim />
-      </div>
-      <div className="absolute inset-0 transition-opacity duration-700" style={{ opacity: active === 1 ? 1 : 0 }}>
-        <JsonFormatterAnim />
-      </div>
-    </>
   );
 };
 
@@ -953,28 +789,41 @@ const Home = () => (
   </>
 );
 
-/* JSON CSV Visualizer promo (public/work/jsoncsv-promo.*). Plays only
-   while it's on screen, so it doesn't use data or CPU out of view. */
-const PromoPhone = () => {
+/* JSON CSV Visualizer showcase: a laptop playing a screen recording of
+   the Data Grid Tool, with the phone promo in front of it
+   (public/work/jsoncsv-laptop.* and jsoncsv-promo.*). Both videos play
+   only while the card is on screen. */
+const JsonCsvShowcase = () => {
   const ref = useRef(null);
 
   useEffect(() => {
-    const v = ref.current;
-    if (!v) return;
+    const box = ref.current;
+    if (!box) return;
+    const videos = [...box.querySelectorAll("video")];
     const io = new IntersectionObserver(([entry]) => {
-      if (entry.isIntersecting) v.play().catch(() => {});
-      else v.pause();
+      videos.forEach((v) => (entry.isIntersecting ? v.play().catch(() => {}) : v.pause()));
     }, { threshold: 0.3 });
-    io.observe(v);
+    io.observe(box);
     return () => io.disconnect();
   }, []);
 
   return (
-    <div className="jcv-phone">
-      <video ref={ref} muted loop playsInline preload="metadata" poster="/work/jsoncsv-promo.webp" width="360" height="640" aria-label="JSON CSV Visualizer promo video">
-        <source src="/work/jsoncsv-promo.mp4" type="video/mp4" />
-        <source src="/work/jsoncsv-promo.webm" type="video/webm" />
-      </video>
+    <div ref={ref} className="jcv-stage" aria-label="JSON CSV Visualizer on a laptop and a phone">
+      <div className="jcv-laptop">
+        <div className="jcv-screen">
+          <video muted loop playsInline preload="metadata" poster="/work/jsoncsv-laptop.webp" width="960" height="600">
+            <source src="/work/jsoncsv-laptop.mp4" type="video/mp4" />
+            <source src="/work/jsoncsv-laptop.webm" type="video/webm" />
+          </video>
+        </div>
+        <div className="jcv-base" />
+      </div>
+      <div className="jcv-phone">
+        <video muted loop playsInline preload="metadata" poster="/work/jsoncsv-promo.webp" width="360" height="640">
+          <source src="/work/jsoncsv-promo.mp4" type="video/mp4" />
+          <source src="/work/jsoncsv-promo.webm" type="video/webm" />
+        </video>
+      </div>
     </div>
   );
 };
@@ -1006,8 +855,7 @@ const Projects = () => (
           className="group block md:grid grid-cols-12 gap-8 items-center"
         >
           <div className="col-span-7 bg-zinc-900/50 aspect-video rounded-2xl overflow-hidden border border-zinc-800 group-hover:border-emerald-500/50 transition-colors relative flex items-center justify-center mb-6 md:mb-0">
-            <div className="jcv-anim"><ToolShowcase /></div>
-            <PromoPhone />
+            <JsonCsvShowcase />
           </div>
           <div className="col-span-5">
             <p className="font-mono text-xs uppercase tracking-widest text-zinc-600 mb-2">An Elestack product</p>
