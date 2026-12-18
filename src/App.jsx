@@ -548,66 +548,6 @@ const Robot3D = () => {
 };
 
 /* ------------------------------------------------------------------
-   KOZZYGAMES ANIMATION — the catalog, then a search that filters it.
------------------------------------------------------------------- */
-const GAMES = ["SNAKE", "TIC TAC TOE", "MAZE", "SPACE", "RUNNER", "+5 SOON"];
-
-const KozzyGamesAnim = () => {
-  const steps = ["01 / BROWSE CATALOG", "02 / SEARCH & FILTER", "03 / PLAY IN-PAGE"];
-
-  return (
-    <div className="absolute inset-0 flex flex-col items-center justify-center" style={{ gap: 14 }}>
-      {/* search field */}
-      <div
-        className="flex items-center rounded-full border border-zinc-700 bg-zinc-900"
-        style={{ width: 196, padding: "5px 11px", gap: 7 }}
-      >
-        <svg className="text-zinc-600" style={{ width: 9, height: 9 }} fill="none" stroke="currentColor" strokeWidth="2.5" viewBox="0 0 24 24">
-          <circle cx="11" cy="11" r="7" />
-          <path d="M21 21l-4.3-4.3" strokeLinecap="round" />
-        </svg>
-        <span className="relative font-mono" style={{ fontSize: 9 }}>
-          <span className="gd-placeholder text-zinc-600">Search games…</span>
-          <span className="gd-query absolute text-emerald-300" style={{ left: 0, top: 0 }}>
-            snake<span className="jf-caret">▌</span>
-          </span>
-        </span>
-      </div>
-
-      {/* catalog grid — everything fades but the match */}
-      <div className="grid grid-cols-3" style={{ gap: 7 }}>
-        {GAMES.map((g, i) => (
-          <div
-            key={g}
-            className={`flex items-center justify-center rounded border text-center font-mono leading-tight ${
-              i === 0
-                ? "gd-keep border-emerald-500/60 bg-emerald-500/10 text-emerald-300"
-                : "gd-tile border-zinc-700 bg-zinc-900 text-zinc-500"
-            }`}
-            style={{ animationDelay: `${i * 0.06}s`, width: 62, height: 36, fontSize: 8, padding: 3 }}
-          >
-            {g}
-          </div>
-        ))}
-      </div>
-
-      {/* stepped caption */}
-      <div className="relative h-4 w-full">
-        {steps.map((s, i) => (
-          <span
-            key={s}
-            className="cap absolute inset-x-0 text-center font-mono uppercase tracking-widest text-zinc-500"
-            style={{ animationDelay: `${i * 2}s`, fontSize: 9 }}
-          >
-            {s}
-          </span>
-        ))}
-      </div>
-    </div>
-  );
-};
-
-/* ------------------------------------------------------------------
    STORE — every template on the home page. Change a URL or price here
    and the cards update. Slugs are the Gumroad permalinks
    (elestack.gumroad.com/l/<slug>).
@@ -789,11 +729,17 @@ const Home = () => (
   </>
 );
 
-/* JSON CSV Visualizer showcase: a laptop playing a screen recording of
-   the Data Grid Tool, with the phone promo in front of it
-   (public/work/jsoncsv-laptop.* and jsoncsv-promo.*). Both videos play
-   only while the card is on screen. */
-const JsonCsvShowcase = () => {
+/* Laptop with a screen recording, and a phone in front of it. Files are
+   public/work/<laptop>.{webm,mp4,webp} and <phone>.{webm,mp4,webp}.
+   Both videos play only while the card is on screen. */
+const DeviceVideo = ({ name, width, height }) => (
+  <video muted loop playsInline preload="metadata" poster={`/work/${name}.webp`} width={width} height={height}>
+    <source src={`/work/${name}.webm`} type="video/webm" />
+    <source src={`/work/${name}.mp4`} type="video/mp4" />
+  </video>
+);
+
+const DeviceShowcase = ({ laptop, phone, label }) => {
   const ref = useRef(null);
 
   useEffect(() => {
@@ -808,22 +754,12 @@ const JsonCsvShowcase = () => {
   }, []);
 
   return (
-    <div ref={ref} className="jcv-stage" aria-label="JSON CSV Visualizer on a laptop and a phone">
+    <div ref={ref} className="jcv-stage" role="img" aria-label={label}>
       <div className="jcv-laptop">
-        <div className="jcv-screen">
-          <video muted loop playsInline preload="metadata" poster="/work/jsoncsv-laptop.webp" width="960" height="600">
-            <source src="/work/jsoncsv-laptop.mp4" type="video/mp4" />
-            <source src="/work/jsoncsv-laptop.webm" type="video/webm" />
-          </video>
-        </div>
+        <div className="jcv-screen"><DeviceVideo name={laptop} width="960" height="600" /></div>
         <div className="jcv-base" />
       </div>
-      <div className="jcv-phone">
-        <video muted loop playsInline preload="metadata" poster="/work/jsoncsv-promo.webp" width="360" height="640">
-          <source src="/work/jsoncsv-promo.mp4" type="video/mp4" />
-          <source src="/work/jsoncsv-promo.webm" type="video/webm" />
-        </video>
-      </div>
+      <div className="jcv-phone"><DeviceVideo name={phone} width="360" height="640" /></div>
     </div>
   );
 };
@@ -854,8 +790,8 @@ const Projects = () => (
           rel="noopener noreferrer"
           className="group block md:grid grid-cols-12 gap-8 items-center"
         >
-          <div className="col-span-7 bg-zinc-900/50 aspect-video rounded-2xl overflow-hidden border border-zinc-800 group-hover:border-emerald-500/50 transition-colors relative flex items-center justify-center mb-6 md:mb-0">
-            <JsonCsvShowcase />
+          <div className="col-span-7 aspect-video relative mb-6 md:mb-0">
+            <DeviceShowcase laptop="jsoncsv-laptop" phone="jsoncsv-promo" label="JSON CSV Visualizer on a laptop and a phone" />
           </div>
           <div className="col-span-5">
             <p className="font-mono text-xs uppercase tracking-widest text-zinc-600 mb-2">An Elestack product</p>
@@ -873,8 +809,9 @@ const Projects = () => (
 
       {/* KozzyGames — no link yet, so this card is a div, not an anchor */}
       <Reveal delay={100}>
-        <div className="group block md:grid grid-cols-12 gap-8 items-center">
-          <div className="col-span-5 order-2 md:order-1 mt-6 md:mt-0">
+        {/* flex on phones so the order-* classes put the devices first, as on the card above */}
+        <div className="group flex flex-col md:grid grid-cols-12 gap-8 items-center">
+          <div className="col-span-5 order-2 md:order-1 w-full">
             <p className="font-mono text-xs uppercase tracking-widest text-zinc-600 mb-2">An Elestack product</p>
             <h2 className="text-3xl font-bold text-white mb-4">KozzyGames</h2>
             <p className="text-zinc-400 text-lg leading-relaxed mb-5">
@@ -888,9 +825,8 @@ const Projects = () => (
               In progress
             </span>
           </div>
-          {/* no hover highlight: the card isn't a link yet */}
-          <div className="col-span-7 order-1 md:order-2 bg-zinc-900/50 aspect-video rounded-2xl overflow-hidden border border-zinc-800 relative flex items-center justify-center">
-            <KozzyGamesAnim />
+          <div className="col-span-7 order-1 md:order-2 aspect-video relative w-full">
+            <DeviceShowcase laptop="kozzy-laptop" phone="kozzy-phone" label="Kozzy Games on a laptop and a phone" />
           </div>
         </div>
       </Reveal>
