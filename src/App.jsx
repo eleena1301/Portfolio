@@ -852,7 +852,7 @@ const STORY = [
   "In the summer of 2023 I interned as a web developer at Academor, where I built a weather forecast website that shows a 7-day outlook for cities using the OpenWeatherMap API. I also completed a machine learning internship at Cognifyz Technologies, collecting, cleaning and analysing datasets in Python, which gave me a lasting interest in the data side of an app, not just its interface.",
   "From July 2025 to February 2026 I worked as an assistant software developer at Dr. Herald Innovations. I built the company's website and an Android prototype for instrumental and meditative music streaming, and worked across the whole stack: the interface, the APIs, user authentication, testing and deployment planning.",
   "Since March 2026 I've been freelancing under Elestack, building websites, web apps and automation for clients. Elestack is also home to my own products: ready-to-use website templates built with HTML and Tailwind CSS, resume templates for Microsoft Word, JSON CSV Visualizer, a set of data tools that run entirely in the browser, and Kozzy Games, a portal of free browser games.",
-  "Day to day I work with HTML, CSS, JavaScript, React and Tailwind CSS on the front end, Python with Flask and Node.js on the back end, PostgreSQL and MySQL for data, and Google Apps Script when a business process needs automating.",
+  "Day to day I work with HTML, CSS, JavaScript, React, Next.js and Tailwind CSS on the front end, Python with Flask and Node.js on the back end, MongoDB and MySQL for data, and Google Apps Script when a business process needs automating.",
 ];
 
 /* Profile card: the picture on the front; hover (or tap on a phone) flips
