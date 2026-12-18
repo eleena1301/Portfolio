@@ -213,18 +213,67 @@ const Styles = () => (
     section[id] { scroll-margin-top: 72px; }
     .nav-bar   { height: 64px; padding: 0 24px; border-bottom: 1px solid transparent;
                  transition: background-color .4s ease, border-color .4s ease; }
-    .nav-bar.is-scrolled { background-color: rgba(9,9,11,.75); border-color: #18181b;
+    .nav-bar.is-scrolled { background-color: rgba(11,15,14,.8); border-color: #1c2321;
                            backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
     .nav-links { gap: 32px; }
 
+    /* ---------- BRAND ----------
+       Same green-black and emerald as the logo, Gumroad and YouTube art. */
+    .site      { background-color: #0b0f0e; min-height: 100svh; }
+    .site-glow { background:
+                   radial-gradient(60% 45% at 50% -5%, rgba(16,185,129,.13), transparent 70%),
+                   radial-gradient(40% 35% at 100% 100%, rgba(16,185,129,.06), transparent 70%); }
+
+    /* ---------- PAGE LAYOUT ---------- */
+    .page-wrap { max-width: 1120px; margin: 0 auto; padding-left: 24px; padding-right: 24px; }
+    .page-top  { padding-top: 148px; padding-bottom: 120px; }
+
+    /* ---------- BUTTONS ---------- */
+    .btn       { display: inline-flex; align-items: center; gap: 8px; border-radius: 999px;
+                 padding: 9px 18px; font-size: 14px; font-weight: 600; white-space: nowrap;
+                 border: 1px solid transparent; transition: background-color .2s, border-color .2s, color .2s; }
+    .btn-solid { background: #10b981; color: #04130d; }
+    .btn-solid:hover { background: #34d399; }
+    .btn-ghost { border-color: #27272a; color: #e4e4e7; }
+    .btn-ghost:hover { border-color: rgba(16,185,129,.6); color: #6ee7b7; }
+    .btn-lg    { padding: 13px 24px; font-size: 15px; }
+    .btn-sm    { padding: 6px 14px; font-size: 12px; }
+
+    /* ---------- HOME / STORE ---------- */
+    .home-hero     { padding-top: 168px; padding-bottom: 48px; }
+    .store-section { padding-top: 96px; }
+    .store-grid    { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin-top: 40px; }
+    .store-card    { height: 100%; display: flex; flex-direction: column; border-radius: 18px; overflow: hidden;
+                     border: 1px solid #1f2523; background: rgba(20,26,24,.6); transition: border-color .3s, transform .3s; }
+    .store-card:hover { border-color: rgba(16,185,129,.45); transform: translateY(-3px); }
+    .store-shot    { display: block; aspect-ratio: 16 / 9; overflow: hidden; background: #111715; }
+    .store-shot img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s ease; }
+    .store-card:hover .store-shot img { transform: scale(1.03); }
+    .store-body    { display: flex; flex-direction: column; gap: 10px; padding: 22px 24px 24px; flex: 1; }
+    .store-head    { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .store-price   { padding: 3px 10px; border-radius: 999px; color: #e4e4e7; background: #1c2321; }
+    .store-price.is-free { color: #04130d; background: #6ee7b7; }
+    .store-links   { display: flex; flex-wrap: wrap; gap: 10px; margin-top: auto; padding-top: 8px; }
+    .store-bundle  { display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap;
+                     margin-top: 28px; padding: 22px 26px; border-radius: 18px;
+                     border: 1px solid rgba(16,185,129,.35); background: rgba(16,185,129,.06); transition: border-color .3s; }
+    .store-bundle:hover { border-color: rgba(16,185,129,.7); }
+
     /* ---------- ABOUT ---------- */
-    .about-grid  { display: grid; grid-template-columns: 7fr 5fr; gap: 64px; margin-top: 72px; }
-    .about-bio   { display: flex; flex-direction: column; gap: 22px; }
-    .about-side  { display: flex; flex-direction: column; gap: 40px; }
-    .about-label { margin-bottom: 14px; }
-    .about-chips { display: flex; flex-wrap: wrap; gap: 8px; }
-    .about-chip  { padding: 4px 10px; }
-    .about-edu   { display: flex; flex-direction: column; gap: 18px; }
+    .about-page   { max-width: 880px; }
+    .about-head   { display: flex; align-items: center; gap: 24px; }
+    .about-avatar { width: 112px; height: 112px; border-radius: 999px; object-fit: cover; flex-shrink: 0;
+                    border: 2px solid rgba(16,185,129,.55); box-shadow: 0 0 0 6px rgba(16,185,129,.08); }
+    .about-avatar-fallback { display: flex; align-items: center; justify-content: center;
+                    background: #10241c; color: #34d399; font-size: 44px; font-weight: 700; }
+    .about-block  { margin-top: 64px; }
+    .about-roles  { display: flex; flex-direction: column; }
+    .about-role   { display: grid; grid-template-columns: 190px 1fr; gap: 24px; padding: 18px 0; border-top: 1px solid #1c2321; }
+    .about-role-date { padding-top: 4px; }
+    .about-two    { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; margin-top: 56px; }
+    .about-chips  { display: flex; flex-wrap: wrap; gap: 8px; }
+    .about-chip   { padding: 4px 10px; }
+    .about-edu    { display: flex; flex-direction: column; gap: 16px; }
 
     /* ---------- MOBILE ---------- */
     @media (max-width: 767px) {
@@ -233,8 +282,19 @@ const Styles = () => (
       .exp-date { width: auto; padding-top: 0; }
       .exp-row  { gap: 18px; padding-top: 36px; padding-bottom: 44px; }
       .nav-bar   { padding: 0 16px; }
-      .nav-links { gap: 18px; }
-      .about-grid { grid-template-columns: 1fr; gap: 48px; margin-top: 48px; }
+      .nav-links { gap: 16px; }
+      .store-grid { grid-template-columns: 1fr; gap: 22px; }
+      .home-hero  { padding-top: 128px; }
+      .page-top   { padding-top: 120px; }
+      .about-two  { grid-template-columns: 1fr; gap: 40px; }
+      .about-role { grid-template-columns: 1fr; gap: 6px; }
+      .about-head { gap: 18px; }
+      .about-avatar { width: 84px; height: 84px; }
+      .about-avatar-fallback { font-size: 34px; }
+    }
+    /* the Store button is repeated in the hero, so it gives way first */
+    @media (max-width: 420px) {
+      .nav-store { display: none; }
     }
 
     @media (max-width: 640px) {
@@ -779,14 +839,311 @@ const ToolShowcase = () => {
 };
 
 /* ------------------------------------------------------------------
-   ABOUT — headline, a short bio, and the skills / education sidebar.
-   Everything here comes from the resume; keep the two in sync.
+   STORE — every template on the home page. Change a URL or price here
+   and the cards update. Slugs are the Gumroad permalinks
+   (elestack.gumroad.com/l/<slug>).
 ------------------------------------------------------------------ */
+const STORE_URL = "https://elestack.gumroad.com";
+const gumroad = (slug) => `${STORE_URL}/l/${slug}`;
+
+const WEBSITES = [
+  {
+    slug: "launchpad", name: "Launchpad", kind: "SaaS website", price: "$39",
+    blurb: "A complete 13-page SaaS website. Light & dark mode, no build step.",
+    demo: "https://elestack-launchpad-demo.netlify.app",
+  },
+  {
+    slug: "atelier", name: "Atelier", kind: "Agency & portfolio", price: "$49",
+    blurb: "A bold, editorial 12-page website for studios, agencies and freelancers.",
+    demo: "https://elestack-atelier-demo.netlify.app",
+  },
+  {
+    slug: "lyceum", name: "Lyceum", kind: "School dashboard", price: "$49",
+    blurb: "Three dashboards in one app: admin, teacher and student. 17 pages, charts included.",
+    demo: "https://elestack-lyceum-demo.netlify.app",
+  },
+  {
+    slug: "crema", name: "Crema", kind: "Café with ordering", price: "$49",
+    blurb: "A minimal café website with menu, cart, checkout and order tracking. 13 pages.",
+    demo: "https://elestack-crema-demo.netlify.app",
+  },
+];
+
+const RESUMES = [
+  {
+    slug: "atlas", name: "Atlas", kind: "Two-column", price: "Free",
+    blurb: "A modern two-column resume with a tinted sidebar, plus a matching cover letter.",
+  },
+  {
+    slug: "meridian", name: "Meridian", kind: "Classic · ATS-friendly", price: "$5",
+    blurb: "A timeless single-column resume with accent rules, plus a matching cover letter.",
+  },
+  {
+    slug: "linen", name: "Linen", kind: "Minimal · ATS-friendly", price: "$5",
+    blurb: "A calm, minimal resume and matching cover letter.",
+  },
+  {
+    slug: "kestrel", name: "Kestrel", kind: "Colour header", price: "$5",
+    blurb: "A confident resume with a colour header band and a two-column layout, plus a matching cover letter.",
+  },
+];
+
+// Drawn rather than the ↗ character, which Windows renders as a blue emoji
+const Arrow = () => (
+  <svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+    <path d="M3.5 8.5l5-5M4.5 3.5h4v4" />
+  </svg>
+);
+
+const ProductCard = ({ p }) => (
+  <div className="store-card group">
+    <a href={gumroad(p.slug)} target="_blank" rel="noopener noreferrer" className="store-shot">
+      <img src={`/work/${p.slug}.webp`} alt={`${p.name} preview`} width="960" height="540" loading="lazy" />
+    </a>
+    <div className="store-body">
+      <div className="store-head">
+        <p className="font-mono text-xs uppercase tracking-widest text-zinc-500">{p.kind}</p>
+        <span className={`store-price font-mono text-xs font-bold ${p.price === "Free" ? "is-free" : ""}`}>{p.price}</span>
+      </div>
+      <h4 className="text-2xl font-bold text-white">{p.name}</h4>
+      <p className="text-zinc-400 leading-relaxed">{p.blurb}</p>
+      <div className="store-links">
+        <a href={gumroad(p.slug)} target="_blank" rel="noopener noreferrer" className="btn btn-solid">
+          {p.price === "Free" ? "Download free" : "Get it on Gumroad"} <Arrow />
+        </a>
+        {p.demo && (
+          <a href={p.demo} target="_blank" rel="noopener noreferrer" className="btn btn-ghost">
+            Live demo <Arrow />
+          </a>
+        )}
+      </div>
+    </div>
+  </div>
+);
+
+// Wide callout under each grid for the bundle that holds the whole row
+const BundleCallout = ({ slug, title, note, price }) => (
+  <a href={gumroad(slug)} target="_blank" rel="noopener noreferrer" className="store-bundle group">
+    <div>
+      <p className="text-lg font-bold text-white group-hover:text-emerald-400 transition-colors">{title}</p>
+      <p className="text-sm text-zinc-400">{note}</p>
+    </div>
+    <span className="btn btn-solid">{price} on Gumroad <Arrow /></span>
+  </a>
+);
+
+const StoreSection = ({ id, label, title, intro, children }) => (
+  <section id={id} className="page-wrap store-section">
+    <Reveal>
+      <p className="text-sm font-bold text-emerald-500 tracking-widest uppercase">{label}</p>
+      <h3 className="text-3xl md:text-4xl font-bold text-white tracking-tight" style={{ marginTop: 10 }}>{title}</h3>
+      <p className="text-zinc-400 text-lg" style={{ marginTop: 10, maxWidth: 620 }}>{intro}</p>
+    </Reveal>
+    {children}
+  </section>
+);
+
+const Home = () => (
+  <>
+    <section className="page-wrap home-hero">
+      <Reveal delay={100}>
+        <div className="flex items-center gap-3" style={{ marginBottom: 28 }}>
+          <img src="/logo.svg" alt="" className="h-7 w-auto" width="47" height="28" />
+          <span className="text-lg font-bold text-white tracking-widest uppercase">Elestack</span>
+        </div>
+      </Reveal>
+      <Reveal delay={250}>
+        <h1 className="text-5xl md:text-7xl font-bold text-white tracking-tighter leading-none">
+          Website &amp; resume templates, <span className="text-emerald-400">ready to use.</span>
+        </h1>
+      </Reveal>
+      <Reveal delay={400}>
+        <p className="text-lg md:text-xl text-zinc-400 leading-relaxed" style={{ marginTop: 24, maxWidth: 640 }}>
+          Websites built with HTML and Tailwind CSS, and resumes you edit in Microsoft Word.
+          Download, make it yours and ship.
+        </p>
+        <div className="store-links" style={{ marginTop: 32 }}>
+          <a href={STORE_URL} target="_blank" rel="noopener noreferrer" className="btn btn-solid btn-lg">
+            Visit the Gumroad store <Arrow />
+          </a>
+          <a href={gumroad("atlas")} target="_blank" rel="noopener noreferrer" className="btn btn-ghost btn-lg">
+            Free resume template <Arrow />
+          </a>
+        </div>
+      </Reveal>
+    </section>
+
+    <StoreSection
+      id="websites"
+      label="Website templates"
+      title="Launch a site in an afternoon"
+      intro="Fully responsive, light & dark mode, no frameworks or build step. Commercial license for unlimited projects."
+    >
+      <div className="store-grid">
+        {WEBSITES.map((p, i) => (
+          <Reveal key={p.slug} delay={(i % 2) * 120}><ProductCard p={p} /></Reveal>
+        ))}
+      </div>
+      <Reveal>
+        <BundleCallout slug="bundle" title="All 4 website templates" note="Launchpad, Atelier, Lyceum and Crema, worth $186." price="$99" />
+      </Reveal>
+    </StoreSection>
+
+    <StoreSection
+      id="resumes"
+      label="Resume templates"
+      title="Resumes that look the part"
+      intro="Edit in Microsoft Word. Each design has a matching cover letter, 4 colour themes, and US Letter & A4 sizes."
+    >
+      <div className="store-grid">
+        {RESUMES.map((p, i) => (
+          <Reveal key={p.slug} delay={(i % 2) * 120}><ProductCard p={p} /></Reveal>
+        ))}
+      </div>
+      <Reveal>
+        <BundleCallout slug="resume-collection" title="The Resume Collection" note="All 4 resume designs with cover letters, worth $15." price="$12" />
+      </Reveal>
+    </StoreSection>
+
+    <section className="page-wrap" style={{ paddingBottom: 120 }}>
+      <Reveal>
+        <a href="/projects/" className="store-bundle group">
+          <div>
+            <p className="text-lg font-bold text-white group-hover:text-emerald-400 transition-colors">Apps, tools and client work</p>
+            <p className="text-sm text-zinc-400">JSON CSV Visualizer, GamesDom and more.</p>
+          </div>
+          <span className="btn btn-ghost">See projects →</span>
+        </a>
+      </Reveal>
+    </section>
+  </>
+);
+
+/* ------------------------------------------------------------------
+   PROJECTS — the apps and client work that used to be the home page.
+------------------------------------------------------------------ */
+const Projects = () => (
+  <section id="work" className="page-wrap page-top">
+    <Reveal>
+      <p className="text-sm font-bold text-emerald-500 tracking-widest uppercase">Projects</p>
+      <h1 className="text-4xl md:text-6xl font-bold text-white tracking-tighter" style={{ marginTop: 10 }}>
+        Apps, tools &amp; client work
+      </h1>
+      <p className="text-zinc-400 text-lg leading-relaxed" style={{ marginTop: 16, maxWidth: 620, marginBottom: 96 }}>
+        Elestack is my product label and freelance studio. Everything I build on my own ships
+        under it, and it's how I take on client work.
+      </p>
+    </Reveal>
+
+    <div className="space-y-32">
+
+      {/* One card: both tools ship as part of the same site, live at jsoncsvvisualizer.com */}
+      <Reveal>
+        <a
+          href="https://jsoncsvvisualizer.com"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="group block md:grid grid-cols-12 gap-8 items-center"
+        >
+          <div className="col-span-7 bg-zinc-900/50 aspect-video rounded-2xl overflow-hidden border border-zinc-800 group-hover:border-emerald-500/50 transition-colors relative flex items-center justify-center mb-6 md:mb-0">
+            <ToolShowcase />
+          </div>
+          <div className="col-span-5">
+            <p className="font-mono text-xs uppercase tracking-widest text-zinc-600 mb-2">An Elestack product</p>
+            <h2 className="text-3xl font-bold text-white group-hover:text-emerald-400 transition-colors mb-4">JSON CSV Visualizer</h2>
+            <p className="text-zinc-400 text-lg leading-relaxed mb-6">
+              A toolkit for everyday developer chores: convert structured data between JSON and CSV, and beautify or validate minified payloads. Every tool runs entirely in the browser, so nothing you paste is ever sent to a server.
+            </p>
+            <span className="flex items-center gap-2 text-sm font-bold uppercase tracking-widest text-emerald-500">
+              <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse" />
+              Live · jsoncsvvisualizer.com <Arrow />
+            </span>
+          </div>
+        </a>
+      </Reveal>
+
+      {/* GamesDom — no link yet, so this card is a div, not an anchor */}
+      <Reveal delay={100}>
+        <div className="group block md:grid grid-cols-12 gap-8 items-center">
+          <div className="col-span-5 order-2 md:order-1 mt-6 md:mt-0">
+            <p className="font-mono text-xs uppercase tracking-widest text-zinc-600 mb-2">An Elestack product</p>
+            <h2 className="text-3xl font-bold text-white mb-4">GamesDom</h2>
+            <p className="text-zinc-400 text-lg leading-relaxed mb-5">
+              A portal for free browser games - a searchable catalog where every title gets its own page and plays instantly, with nothing to install.
+            </p>
+            <p className="text-zinc-500 text-sm leading-relaxed mb-6">
+              Working today: catalog with live search and suggestions, per-game pages, Snake Arena and Tic Tac Toe playable. Next up: the remaining games and player accounts.
+            </p>
+            <span className="flex items-center gap-2 text-sm font-bold uppercase tracking-widest text-amber-400/90">
+              <span className="h-1.5 w-1.5 rounded-full bg-amber-400 animate-pulse" />
+              In progress
+            </span>
+          </div>
+          {/* no hover highlight: the card isn't a link yet */}
+          <div className="col-span-7 order-1 md:order-2 bg-zinc-900/50 aspect-video rounded-2xl overflow-hidden border border-zinc-800 relative flex items-center justify-center">
+            <GamesDomAnim />
+          </div>
+        </div>
+      </Reveal>
+
+      {/* Enosh Engineering — client work; becomes a link once ENOSH_URL is set */}
+      <Reveal delay={100}>
+        <ClientCard href={ENOSH_URL}>
+          <div className="col-span-7 bg-zinc-900/50 aspect-video rounded-2xl overflow-hidden border border-zinc-800 group-hover:border-emerald-500/50 transition-colors relative flex items-center justify-center mb-6 md:mb-0">
+            <EnoshAnim />
+          </div>
+          <div className="col-span-5">
+            <p className="font-mono text-xs uppercase tracking-widest text-zinc-600 mb-2">Client project · Elestack</p>
+            <h2 className="text-3xl font-bold text-white group-hover:text-emerald-400 transition-colors mb-4">Enosh Engineering</h2>
+            <p className="text-zinc-400 text-lg leading-relaxed mb-5">
+              Website and lead automation for a precision machine-component manufacturer. A responsive multi-page site with a client showcase, plus an enquiry pipeline that logs every lead to Google Sheets, alerts the owner, and emails the customer a confirmation.
+            </p>
+            <p className="text-zinc-500 text-sm leading-relaxed mb-6">
+              HTML, Tailwind CSS, JavaScript, Google Apps Script. Spam and offensive-language filtering on both the site and the script.
+            </p>
+            <span className="flex items-center gap-2 text-sm font-bold uppercase tracking-widest text-emerald-500">
+              <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse" />
+              {ENOSH_URL ? <>Live · {ENOSH_URL.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "")} <Arrow /></> : "Deployed · client site"}
+            </span>
+          </div>
+        </ClientCard>
+      </Reveal>
+    </div>
+  </section>
+);
+
+/* ------------------------------------------------------------------
+   ABOUT — kept short on purpose. Everything here comes from the
+   resume; keep the two in sync.
+   Photo: put your picture at public/profile.jpg (square works best).
+   Until it exists, the "E" monogram shows instead.
+------------------------------------------------------------------ */
+const PROFILE_PHOTO = "/profile.jpg";
+
+const ROLES = [
+  {
+    period: "Mar 2026 — Present",
+    title: "Freelance Web Developer",
+    org: "Elestack",
+    note: "Website and enquiry automation for Enosh Engineering, a precision-component manufacturer.",
+  },
+  {
+    period: "Jul 2025 — Feb 2026",
+    title: "Assistant Software Developer",
+    org: "Dr. Herald Innovations",
+    note: "Built the company website and an Android music-streaming prototype.",
+  },
+  {
+    period: "Jul — Aug 2023",
+    title: "Web Development Intern",
+    org: "Academor",
+    note: "Built a 7-day weather forecast site on the OpenWeatherMap API.",
+  },
+];
+
 const SKILLS = [
-  { group: "Languages", items: ["JavaScript", "Python", "HTML5", "CSS"] },
-  { group: "Frameworks", items: ["React", "Tailwind CSS", "Flask", "Node.js"] },
-  { group: "Databases", items: ["PostgreSQL", "MySQL"] },
-  { group: "Tools", items: ["Git", "GitHub", "VS Code", "Figma", "Colab", "Google Apps Script"] },
+  "JavaScript", "Python", "HTML", "CSS", "React", "Tailwind CSS", "Flask", "Node.js",
+  "PostgreSQL", "MySQL", "Git", "Figma", "Google Apps Script",
 ];
 
 const EDUCATION = [
@@ -794,192 +1151,96 @@ const EDUCATION = [
   { degree: "Bachelor of Computer Applications", school: "St. Xavier's College, Jaipur", period: "2018 — 2021" },
 ];
 
+const Avatar = () => {
+  const [failed, setFailed] = useState(false);
+  return failed ? (
+    <div className="about-avatar about-avatar-fallback" aria-hidden="true">E</div>
+  ) : (
+    <img src={PROFILE_PHOTO} alt="Eleena" className="about-avatar" width="112" height="112" onError={() => setFailed(true)} />
+  );
+};
+
+const AboutLabel = ({ children }) => (
+  <p className="font-mono text-xs uppercase tracking-widest text-zinc-500" style={{ marginBottom: 18 }}>{children}</p>
+);
+
 const About = () => (
-  <section id="about" className="px-6 max-w-5xl mx-auto py-32">
+  <section id="about" className="page-wrap page-top about-page">
     <Reveal>
-      <h4 className="text-sm font-bold text-emerald-500 tracking-widest uppercase text-center" style={{ marginBottom: 56 }}>
-        About
-      </h4>
-      <h3 className="text-3xl md:text-5xl font-medium leading-tight text-white">
-        I build <span className="text-emerald-400">fast, secure, and scalable</span> web applications. Passionate about creating seamless user experiences and robust architectures.
-      </h3>
+      <div className="about-head">
+        <Avatar />
+        <div>
+          <h1 className="text-4xl md:text-6xl font-bold text-white tracking-tighter">Eleena</h1>
+          <p className="text-emerald-400 font-medium" style={{ marginTop: 6 }}>Full Stack Developer · Founder of Elestack</p>
+        </div>
+      </div>
+      <p className="text-lg md:text-xl text-zinc-300 leading-relaxed" style={{ marginTop: 40, maxWidth: 680 }}>
+        I build websites, web apps and the automation behind them. Through Elestack I sell
+        ready-to-use website and resume templates and take on freelance projects.
+      </p>
     </Reveal>
 
-    <div className="about-grid">
-      <Reveal delay={100}>
-        <div className="about-bio text-lg leading-relaxed text-zinc-400">
-          <p>
-            I'm a full stack developer with over a year of
-            experience building web and Android applications. At{" "}
-            <span className="text-white">Dr. Herald Innovations</span> I built the
-            company's website and an Android music-streaming prototype, working
-            across the whole stack: UI, APIs, authentication, testing, and deployment.
-          </p>
-          <p>
-            Since March 2026 I've been freelancing under EleStack. For{" "}
-            <span className="text-white">Enosh Engineering</span>, a precision-component
-            manufacturer in Bhiwadi, I built and deployed their website and automated
-            how they handle enquiries, so every lead lands in a tracker the moment it arrives.
-          </p>
-          <p>
-            Outside of work I'm building <span className="text-white">EleStack</span>, the
-            name all my independent products ship under. The first two are{" "}
-            <span className="text-white">JSON CSV Visualizer</span>, a set of browser-only tools for
-            converting and formatting data, and <span className="text-white">GamesDom</span>,
-            a free browser-games portal built with Python, Flask, and PostgreSQL.
-          </p>
-          <p>
-            Before that I was a machine learning intern at Cognifyz Technologies,
-            collecting, cleaning, and analysing datasets in Python. That gave me
-            a soft spot for the data side of an app, not just the interface.
-          </p>
+    <Reveal delay={100}>
+      <div className="about-block">
+        <AboutLabel>Experience</AboutLabel>
+        <div className="about-roles">
+          {ROLES.map((r) => (
+            <div key={r.title} className="about-role">
+              <p className="font-mono text-xs uppercase tracking-widest text-zinc-500 about-role-date">{r.period}</p>
+              <div>
+                <p className="text-white font-semibold">{r.title} <span className="text-emerald-400 font-normal">· {r.org}</span></p>
+                <p className="text-zinc-400" style={{ marginTop: 4 }}>{r.note}</p>
+              </div>
+            </div>
+          ))}
         </div>
-      </Reveal>
+      </div>
+    </Reveal>
 
-      <Reveal delay={200}>
-        <div className="about-side">
-          <div>
-            <p className="about-label font-mono text-xs uppercase tracking-widest text-zinc-600">Skills</p>
-            <div className="about-edu">
-              {SKILLS.map((s) => (
-                <div key={s.group}>
-                  <p className="text-sm text-emerald-500" style={{ marginBottom: 8 }}>{s.group}</p>
-                  <div className="about-chips">
-                    {s.items.map((item) => (
-                      <span
-                        key={item}
-                        className="about-chip rounded-full border border-zinc-800 bg-zinc-900/60 font-mono text-xs text-zinc-400"
-                      >
-                        {item}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-
-          <div>
-            <p className="about-label font-mono text-xs uppercase tracking-widest text-zinc-600">Education</p>
-            <div className="about-edu">
-              {EDUCATION.map((e) => (
-                <div key={e.degree}>
-                  <p className="text-white font-semibold">{e.degree}</p>
-                  <p className="text-sm text-zinc-500">{e.school}</p>
-                  <p className="font-mono text-xs uppercase tracking-widest text-zinc-600" style={{ marginTop: 4 }}>{e.period}</p>
-                </div>
-              ))}
-            </div>
+    <Reveal delay={100}>
+      <div className="about-two">
+        <div>
+          <AboutLabel>Skills</AboutLabel>
+          <div className="about-chips">
+            {SKILLS.map((s) => (
+              <span key={s} className="about-chip rounded-full border border-zinc-800 bg-zinc-900/60 font-mono text-xs text-zinc-300">{s}</span>
+            ))}
           </div>
         </div>
-      </Reveal>
-    </div>
+        <div>
+          <AboutLabel>Education</AboutLabel>
+          <div className="about-edu">
+            {EDUCATION.map((e) => (
+              <div key={e.degree}>
+                <p className="text-white font-semibold">{e.degree}</p>
+                <p className="text-sm text-zinc-400">{e.school} · {e.period}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </Reveal>
   </section>
 );
 
 /* ------------------------------------------------------------------
-   EXPERIENCE — work history. The music app was built for Dr. Herald
-   Innovations, so it lives here as a contribution rather than as a
-   personal project card.
+   NAV — one bar on every page. Pages are real files (/, /projects/,
+   /about/), so plain links work on any static host.
 ------------------------------------------------------------------ */
-const ROLES = [
-  {
-    period: "Mar 2026 — Present",
-    title: "Freelance Web Developer & Automation Consultant",
-    org: "EleStack · Client: Enosh Engineering",
-    place: "Bhiwadi",
-    points: [
-      "Built and deployed a responsive multi-page website for a precision machine-component manufacturer using HTML, Tailwind CSS, and JavaScript — mobile navigation, a client showcase, and a shared layout so every page stays consistent.",
-      "Automated enquiry handling with Google Apps Script and Google Sheets: every lead is logged with a status tracker, the owner is alerted by email, and the customer gets a branded confirmation.",
-      "Protected the enquiry form with a verification check, a honeypot, input validation, and an offensive-language filter enforced on both the website and the script.",
-    ],
-  },
-  {
-    period: "Jul 2025 — Feb 2026",
-    title: "Assistant Software Developer",
-    org: "Dr. Herald Innovations",
-    place: "Bhiwadi",
-    points: [
-      "Built a responsive company website with modern web tooling — accessible UI/UX layouts, cross-browser compatibility, and optimized load performance.",
-      "Developed an Android prototype for instrumental and meditative music streaming, aimed at relaxation, focus, and sleep — audio playback, category-based navigation, and per-user playlists.",
-      "Integrated the backend over APIs with secure user authentication, then owned testing, debugging, performance optimization, and deployment planning.",
-    ],
-  },
-  {
-    period: "Jul — Aug 2023",
-    title: "Web Development Intern",
-    org: "Academor",
-    points: [
-      "Built a weather forecast website in HTML, CSS, and JavaScript that shows a 7-day forecast for cities, powered by the OpenWeatherMap API.",
-      "Recognised on completion as an energetic and keen learner.",
-    ],
-  },
+const PAGES = [
+  { key: "home", href: "/", label: "Templates" },
+  { key: "projects", href: "/projects/", label: "Projects" },
+  { key: "about", href: "/about/", label: "About" },
 ];
 
-const Experience = () => (
-  <section id="experience" className="px-6 max-w-5xl mx-auto pt-12 pb-32">
-    <Reveal>
-      <h4
-        className="text-sm font-bold text-emerald-500 tracking-widest uppercase text-center"
-        style={{ marginBottom: 80 }}
-      >
-        Experience
-      </h4>
-    </Reveal>
+const currentPage = () => {
+  const p = window.location.pathname;
+  if (p.startsWith("/projects")) return "projects";
+  if (p.startsWith("/about")) return "about";
+  return "home";
+};
 
-    {ROLES.map((r, i) => (
-      <Reveal key={r.title} delay={i * 100}>
-        {/* Column width, gap and measure are inline: the md:w-44 /
-            md:gap-16 / md:shrink-0 utilities weren't surviving the
-            Tailwind build, which collapsed the date column onto the title. */}
-        <div className="exp-row group border-t border-zinc-900 hover:border-emerald-500/40 transition-colors flex flex-col md:flex-row">
-          <div className="exp-date">
-            <span
-              className="font-mono text-xs uppercase tracking-widest text-zinc-600"
-              style={{ whiteSpace: "nowrap" }}
-            >
-              {r.period}
-            </span>
-          </div>
-
-          <div style={{ maxWidth: 640 }}>
-            <h5 className="text-2xl md:text-3xl font-bold text-white group-hover:text-emerald-400 transition-colors">
-              {r.title}
-            </h5>
-            <p className="text-sm tracking-wide text-emerald-500" style={{ marginTop: 8 }}>
-              {r.org}{r.place ? ` · ${r.place}` : ""}
-            </p>
-
-            <ul style={{ marginTop: 28, display: "flex", flexDirection: "column", gap: 20 }}>
-              {r.points.map((p) => (
-                <li key={p} className="leading-relaxed text-zinc-400" style={{ display: "flex", gap: 16 }}>
-                  <span
-                    className="rounded-full bg-emerald-500/70"
-                    style={{ width: 6, height: 6, marginTop: 10, flexShrink: 0 }}
-                  />
-                  <span>{p}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
-      </Reveal>
-    ))}
-  </section>
-);
-
-/* ------------------------------------------------------------------
-   NAV — fixed bar of anchor links. Transparent over the hero, then
-   picks up a blurred backdrop once the page scrolls under it.
------------------------------------------------------------------- */
-const NAV_LINKS = [
-  { href: "#about", label: "About" },
-  { href: "#experience", label: "Experience" },
-  { href: "#work", label: "Work" },
-  { href: "#contact", label: "Contact" },
-];
-
-const Nav = () => {
+const Nav = ({ page }) => {
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
@@ -991,226 +1252,89 @@ const Nav = () => {
 
   return (
     <nav className={`nav-bar fixed inset-x-0 top-0 z-50 flex items-center justify-between ${scrolled ? "is-scrolled" : ""}`}>
-      <a href="#top" aria-label="Back to top" className="flex items-center">
-        <img src="/logo.svg" alt="EleStack" className="h-5 w-auto" width="33" height="20" />
+      <a href="/" aria-label="Elestack home" className="flex items-center">
+        <img src="/logo.svg" alt="Elestack" className="h-5 w-auto" width="33" height="20" />
       </a>
       <ul className="nav-links flex items-center">
-        {NAV_LINKS.map((l) => (
-          <li key={l.href}>
+        {PAGES.map((l) => (
+          <li key={l.key}>
             <a
               href={l.href}
-              className="font-mono text-xs uppercase tracking-widest text-zinc-500 hover:text-emerald-400 transition-colors"
+              aria-current={page === l.key ? "page" : undefined}
+              className={`font-mono text-xs uppercase tracking-widest transition-colors ${
+                page === l.key ? "text-emerald-400" : "text-zinc-400 hover:text-emerald-400"
+              }`}
             >
               {l.label}
             </a>
           </li>
         ))}
+        <li className="nav-store">
+          <a href={STORE_URL} target="_blank" rel="noopener noreferrer" className="btn btn-solid btn-sm">
+            Store <Arrow />
+          </a>
+        </li>
       </ul>
     </nav>
   );
 };
 
+/* ------------------------------------------------------------------
+   FOOTER — contact, links and the robot, on every page.
+------------------------------------------------------------------ */
+const Footer = () => (
+  <section id="contact" className="py-32 px-6 border-t border-zinc-900 relative">
+    <div className="max-w-4xl mx-auto flex flex-col md:flex-row justify-between items-center gap-8">
+      <Reveal>
+        <div className="text-center md:text-left">
+          <h4 className="text-2xl font-bold text-white mb-2">Let's build something.</h4>
+          <a href="mailto:info@elestack.com" className="text-zinc-400 hover:text-emerald-400 transition-colors">info@elestack.com</a>
+        </div>
+      </Reveal>
+
+      <Reveal delay={200}>
+        <div className="flex gap-6">
+          <a href={STORE_URL} target="_blank" rel="noopener noreferrer" className="text-zinc-400 hover:text-white hover:-translate-y-1 transition-all">Gumroad</a>
+          <a href="https://github.com/eleena1301" target="_blank" rel="noopener noreferrer" className="text-zinc-400 hover:text-white hover:-translate-y-1 transition-all">GitHub</a>
+          <a href="https://linkedin.com/in/eleena1301" target="_blank" rel="noopener noreferrer" className="text-zinc-400 hover:text-white hover:-translate-y-1 transition-all">LinkedIn</a>
+        </div>
+      </Reveal>
+    </div>
+
+    {/* --- THE 3D ROBOT EASTER EGG --- */}
+    {/* Stands on the footer line. Hover him to make him turn and wave faster. */}
+    <div className="rb-wrap absolute cursor-pointer group">
+      <div className="rb-tip absolute bottom-full left-1/2 -translate-x-1/2 mb-2 opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-white text-zinc-900 text-xs font-bold px-3 py-1.5 rounded-lg whitespace-nowrap shadow-lg pointer-events-none">
+        wow, you scrolled all the way down here!
+        <div className="absolute top-full left-1/2 -translate-x-1/2 border-4 border-transparent border-t-white"></div>
+      </div>
+
+      <Robot3D />
+    </div>
+  </section>
+);
+
 export default function App() {
+  const page = currentPage();
+
   return (
-    <div className="bg-zinc-950 text-zinc-300 font-sans selection:bg-emerald-500/30 overflow-x-hidden">
+    <div className="site text-zinc-300 font-sans selection:bg-emerald-500/30 overflow-x-hidden">
       {/* overflow-x-hidden: absolutely-positioned decoration (the robot, the
         tooltip) can extend past the viewport on narrow screens, and any
         overflow gives the whole page a horizontal scrollbar. */}
       <Styles />
-      <Nav />
+      <Nav page={page} />
 
-      {/* Subtle Cinematic Background Glow */}
-      <div className="fixed inset-0 z-0 pointer-events-none bg-[radial-gradient(ellipse_at_top,var(--tw-gradient-stops))] from-zinc-900/40 via-zinc-950 to-zinc-950"></div>
+      {/* brand glow, same green-black as the YouTube banner */}
+      <div className="site-glow fixed inset-0 z-0 pointer-events-none" />
 
-      {/* Main Content */}
+      <main className="relative z-10">
+        {page === "home" && <Home />}
+        {page === "projects" && <Projects />}
+        {page === "about" && <About />}
+      </main>
       <div className="relative z-10">
-
-        {/* --- 1. HERO SECTION (Full Height) --- */}
-        {/* Mobile: anchored near the top instead of centred, and svh so the
-            browser address bar doesn't push everything down. */}
-        <section id="top" className="min-h-svh flex flex-col justify-start pt-[28vh] md:justify-center md:pt-0 items-center text-center px-6 relative">
-          <Reveal delay={100}>
-            {/* Logo lives at public/logo.svg — Vite serves public/ from the
-                site root, so the src is "/logo.svg" (no import needed).
-                If your logo already contains the word "EleStack", delete the
-                <span> below and bump the logo to h-8 or h-10. */}
-            <div className="flex items-center justify-center gap-3 mb-8 group">
-              {/* 5:3 mark — width/height must match that ratio or the browser
-                  reserves the wrong space and the row shifts as it loads */}
-              <img
-                src="/logo.svg"
-                alt="EleStack"
-                className="h-7 w-auto"
-                width="47"
-                height="28"
-              />
-              <span className="text-xl font-bold text-white tracking-widest uppercase">EleStack</span>
-            </div>
-          </Reveal>
-
-          <Reveal delay={300}>
-            <h1 className="text-6xl md:text-8xl font-bold text-white tracking-tighter mb-6">
-              Eleena.
-            </h1>
-          </Reveal>
-
-          <Reveal delay={500}>
-            <h2 className="text-xl md:text-2xl text-zinc-500 font-light tracking-widest uppercase">
-              Full Stack Developer
-            </h2>
-          </Reveal>
-
-          {/* Bouncing Scroll Indicator */}
-          <Reveal delay={1000} className="absolute bottom-12 left-1/2 -translate-x-1/2">
-            <div className="flex flex-col items-center gap-2 text-zinc-600 animate-bounce">
-              <span className="text-xs uppercase tracking-widest font-bold">Scroll</span>
-              <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path></svg>
-            </div>
-          </Reveal>
-        </section>
-
-        {/* --- 2. ABOUT SECTION --- */}
-        <About />
-
-        {/* --- 3. EXPERIENCE SECTION --- */}
-        <Experience />
-
-        {/* --- 4. PROJECTS SECTION --- */}
-        <section id="work" className="min-h-screen px-6 max-w-5xl mx-auto py-24 flex flex-col justify-center">
-          <Reveal>
-            <h4 className="text-sm font-bold text-emerald-500 tracking-widest uppercase mb-16 text-center">
-              Selected Works
-            </h4>
-          </Reveal>
-
-          {/* EleStack intro — both projects below ship under this name */}
-          <Reveal>
-            <div
-              className="rounded-2xl border border-zinc-800 bg-zinc-900/40 text-center"
-              style={{ padding: "36px 28px", marginBottom: 96 }}
-            >
-              <a
-                href="https://jsoncsvvisualizer.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center justify-center gap-3 text-white hover:text-emerald-400 transition-colors"
-                style={{ marginBottom: 16 }}
-              >
-                <img src="/logo.svg" alt="" className="h-6 w-auto" width="40" height="24" />
-                <span className="text-lg font-bold tracking-widest uppercase">EleStack</span>
-              </a>
-              <p className="text-zinc-400 text-lg leading-relaxed mx-auto" style={{ maxWidth: 600 }}>
-                My independent product label and freelance studio. Every tool and game
-                I build on my own ships under EleStack, and it's how I take on client work.
-              </p>
-            </div>
-          </Reveal>
-
-          <div className="space-y-32">
-
-            {/* One card: both tools ship as part of the same site, live at jsoncsvvisualizer.com */}
-            <Reveal>
-              <a
-                href="https://jsoncsvvisualizer.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group block md:grid grid-cols-12 gap-8 items-center"
-              >
-                <div className="col-span-7 bg-zinc-900/50 aspect-video rounded-2xl overflow-hidden border border-zinc-800 group-hover:border-emerald-500/50 transition-colors relative flex items-center justify-center mb-6 md:mb-0">
-                  <ToolShowcase />
-                </div>
-                <div className="col-span-5">
-                  <p className="font-mono text-xs uppercase tracking-widest text-zinc-600 mb-2">An EleStack product</p>
-                  <h5 className="text-3xl font-bold text-white group-hover:text-emerald-400 transition-colors mb-4">JSON CSV Visualizer</h5>
-                  <p className="text-zinc-400 text-lg leading-relaxed mb-6">
-                    A toolkit for everyday developer chores: convert structured data between JSON and CSV, and beautify or validate minified payloads. Every tool runs entirely in the browser, so nothing you paste is ever sent to a server.
-                  </p>
-                  <span className="flex items-center gap-2 text-sm font-bold uppercase tracking-widest text-emerald-500">
-                    <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse" />
-                    Live · jsoncsvvisualizer.com ↗
-                  </span>
-                </div>
-              </a>
-            </Reveal>
-
-            {/* GamesDom — no link yet, so this card is a div, not an anchor */}
-            <Reveal delay={100}>
-              <div className="group block md:grid grid-cols-12 gap-8 items-center">
-                <div className="col-span-5 order-2 md:order-1 mt-6 md:mt-0">
-                  <p className="font-mono text-xs uppercase tracking-widest text-zinc-600 mb-2">An EleStack product</p>
-                  <h5 className="text-3xl font-bold text-white mb-4">GamesDom</h5>
-                  <p className="text-zinc-400 text-lg leading-relaxed mb-5">
-                    A portal for free browser games - a searchable catalog where every title gets its own page and plays instantly, with nothing to install.
-                  </p>
-                  <p className="text-zinc-500 text-sm leading-relaxed mb-6">
-                    Working today: catalog with live search and suggestions, per-game pages, Snake Arena and Tic Tac Toe playable. Next up: the remaining games and player accounts.
-                  </p>
-                  <span className="flex items-center gap-2 text-sm font-bold uppercase tracking-widest text-amber-400/90">
-                    <span className="h-1.5 w-1.5 rounded-full bg-amber-400 animate-pulse" />
-                    In progress
-                  </span>
-                </div>
-                {/* no hover highlight: the card isn't a link yet */}
-                <div className="col-span-7 order-1 md:order-2 bg-zinc-900/50 aspect-video rounded-2xl overflow-hidden border border-zinc-800 relative flex items-center justify-center">
-                  <GamesDomAnim />
-                </div>
-              </div>
-            </Reveal>
-
-            {/* Enosh Engineering — client work; becomes a link once ENOSH_URL is set */}
-            <Reveal delay={100}>
-              <ClientCard href={ENOSH_URL}>
-                <div className="col-span-7 bg-zinc-900/50 aspect-video rounded-2xl overflow-hidden border border-zinc-800 group-hover:border-emerald-500/50 transition-colors relative flex items-center justify-center mb-6 md:mb-0">
-                  <EnoshAnim />
-                </div>
-                <div className="col-span-5">
-                  <p className="font-mono text-xs uppercase tracking-widest text-zinc-600 mb-2">Client project · EleStack</p>
-                  <h5 className="text-3xl font-bold text-white group-hover:text-emerald-400 transition-colors mb-4">Enosh Engineering</h5>
-                  <p className="text-zinc-400 text-lg leading-relaxed mb-5">
-                    Website and lead automation for a precision machine-component manufacturer. A responsive multi-page site with a client showcase, plus an enquiry pipeline that logs every lead to Google Sheets, alerts the owner, and emails the customer a confirmation.
-                  </p>
-                  <p className="text-zinc-500 text-sm leading-relaxed mb-6">
-                    HTML, Tailwind CSS, JavaScript, Google Apps Script. Spam and offensive-language filtering on both the site and the script.
-                  </p>
-                  <span className="flex items-center gap-2 text-sm font-bold uppercase tracking-widest text-emerald-500">
-                    <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse" />
-                    {ENOSH_URL ? `Live · ${ENOSH_URL.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "")} ↗` : "Deployed · client site"}
-                  </span>
-                </div>
-              </ClientCard>
-            </Reveal>
-          </div>
-        </section>
-
-        {/* --- 5. FOOTER & CONTACT --- */}
-        <section id="contact" className="py-32 px-6 border-t border-zinc-900 relative">
-          <div className="max-w-4xl mx-auto flex flex-col md:flex-row justify-between items-center gap-8">
-            <Reveal>
-              <div className="text-center md:text-left">
-                <h4 className="text-2xl font-bold text-white mb-2">Let's build something.</h4>
-                <a href="mailto:info@elestack.com" className="text-zinc-400 hover:text-emerald-400 transition-colors">info@elestack.com</a>
-              </div>
-            </Reveal>
-
-            <Reveal delay={200}>
-              <div className="flex gap-6">
-                <a href="https://github.com/eleena1301" target="_blank" rel="noopener noreferrer" className="text-zinc-500 hover:text-white hover:-translate-y-1 transition-all">GitHub</a>
-                <a href="https://linkedin.com/in/eleena1301" target="_blank" rel="noopener noreferrer" className="text-zinc-500 hover:text-white hover:-translate-y-1 transition-all">LinkedIn</a>
-              </div>
-            </Reveal>
-          </div>
-
-          {/* --- THE 3D ROBOT EASTER EGG --- */}
-          {/* Stands on the footer line. Hover him to make him turn and wave faster. */}
-          <div className="rb-wrap absolute cursor-pointer group">
-            <div className="rb-tip absolute bottom-full left-1/2 -translate-x-1/2 mb-2 opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-white text-zinc-900 text-xs font-bold px-3 py-1.5 rounded-lg whitespace-nowrap shadow-lg pointer-events-none">
-              wow, you scrolled all the way down here!
-              <div className="absolute top-full left-1/2 -translate-x-1/2 border-4 border-transparent border-t-white"></div>
-            </div>
-
-            <Robot3D />
-          </div>
-        </section>
+        <Footer />
       </div>
     </div>
   );
