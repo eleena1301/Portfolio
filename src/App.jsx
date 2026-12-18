@@ -253,11 +253,26 @@ const Styles = () => (
 
     /* ---------- ABOUT ---------- */
     .about-page   { max-width: 880px; }
-    .about-head   { display: flex; align-items: center; gap: 24px; }
-    .about-avatar { width: 112px; height: 112px; border-radius: 999px; object-fit: cover; flex-shrink: 0;
-                    border: 2px solid rgba(16,185,129,.55); box-shadow: 0 0 0 6px rgba(16,185,129,.08); }
-    .about-avatar-fallback { display: flex; align-items: center; justify-content: center;
-                    background: #10241c; color: #34d399; font-size: 44px; font-weight: 700; }
+    .about-head   { display: flex; align-items: center; gap: 36px; }
+
+    /* profile card — flips on hover / tap */
+    .profile-card  { width: 168px; height: 224px; flex-shrink: 0; perspective: 900px; padding: 0;
+                     background: none; border: 0; cursor: pointer; display: block; }
+    .profile-inner { position: relative; display: block; width: 100%; height: 100%; transform-style: preserve-3d;
+                     transition: transform .7s cubic-bezier(.2,.7,.3,1); }
+    .profile-card.is-flipped .profile-inner { transform: rotateY(180deg); }
+    .profile-face  { position: absolute; inset: 0; display: block; overflow: hidden; border-radius: 20px;
+                     backface-visibility: hidden; -webkit-backface-visibility: hidden;
+                     border: 2px solid rgba(16,185,129,.5);
+                     box-shadow: 0 18px 40px rgba(0,0,0,.45), 0 0 0 6px rgba(16,185,129,.07); }
+    .profile-face img, .profile-face video { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .profile-back  { transform: rotateY(180deg); border-color: rgba(52,211,153,.9); }
+    .profile-hi    { position: absolute; left: 10px; bottom: 10px; padding: 3px 10px; border-radius: 999px;
+                     background: rgba(11,15,14,.8); color: #6ee7b7; font-size: 12px; font-weight: 700; }
+    .profile-card:focus-visible { outline: 2px solid #34d399; outline-offset: 6px; border-radius: 22px; }
+    @media (prefers-reduced-motion: reduce) {
+      .profile-inner { transition: none; }
+    }
     .about-block  { margin-top: 64px; }
     .about-roles  { display: flex; flex-direction: column; }
     .about-role   { display: grid; grid-template-columns: 190px 1fr; gap: 24px; padding: 18px 0; border-top: 1px solid #1c2321; }
@@ -280,9 +295,9 @@ const Styles = () => (
       .page-top   { padding-top: 120px; }
       .about-two  { grid-template-columns: 1fr; gap: 40px; }
       .about-role { grid-template-columns: 1fr; gap: 6px; }
-      .about-head { gap: 18px; }
-      .about-avatar { width: 84px; height: 84px; }
-      .about-avatar-fallback { font-size: 34px; }
+      .about-head { gap: 20px; }
+      .profile-card { width: 120px; height: 160px; }
+      .profile-face { border-radius: 16px; }
     }
     /* the Store button is repeated in the hero, so it gives way first */
     @media (max-width: 420px) {
@@ -1000,10 +1015,10 @@ const Projects = () => (
 /* ------------------------------------------------------------------
    ABOUT — kept short on purpose. Everything here comes from the
    resume; keep the two in sync.
-   Photo: put your picture at public/profile.jpg (square works best).
-   Until it exists, the "E" monogram shows instead.
+   Profile card files live in public/: profile.webp (front, 3:4) and
+   profile-wave.webm / .mp4 (the 3-second wave on the back).
 ------------------------------------------------------------------ */
-const PROFILE_PHOTO = "/profile.jpg";
+const PROFILE_PHOTO = "/profile.webp";
 
 const ROLES = [
   {
@@ -1036,12 +1051,52 @@ const EDUCATION = [
   { degree: "Bachelor of Computer Applications", school: "St. Xavier's College, Jaipur", period: "2018 — 2021" },
 ];
 
-const Avatar = () => {
-  const [failed, setFailed] = useState(false);
-  return failed ? (
-    <div className="about-avatar about-avatar-fallback" aria-hidden="true">E</div>
-  ) : (
-    <img src={PROFILE_PHOTO} alt="Eleena" className="about-avatar" width="112" height="112" onError={() => setFailed(true)} />
+/* Profile card: the picture on the front; hover (or tap on a phone) flips
+   it to a looping wave on the back. The video only plays while it shows. */
+const ProfileCard = () => {
+  const [flipped, setFlipped] = useState(false);
+  const video = useRef(null);
+  const pointer = useRef(null);
+
+  const flip = (on) => {
+    setFlipped(on);
+    const v = video.current;
+    if (!v) return;
+    if (on) {
+      v.currentTime = 0;
+      v.play().catch(() => {}); // a blocked autoplay just leaves the first frame
+    } else {
+      v.pause();
+    }
+  };
+
+  return (
+    <button
+      type="button"
+      className={`profile-card ${flipped ? "is-flipped" : ""}`}
+      aria-label="Eleena waving hello"
+      // a mouse flips on hover; touch and keyboard flip on tap / Enter
+      onPointerEnter={(e) => e.pointerType === "mouse" && flip(true)}
+      onPointerLeave={(e) => e.pointerType === "mouse" && flip(false)}
+      onPointerDown={(e) => { pointer.current = e.pointerType; }}
+      onClick={() => {
+        if (pointer.current !== "mouse") flip(!flipped);
+        pointer.current = null;
+      }}
+    >
+      <span className="profile-inner">
+        <span className="profile-face">
+          <img src={PROFILE_PHOTO} alt="" width="480" height="640" />
+        </span>
+        <span className="profile-face profile-back">
+          <video ref={video} muted loop playsInline preload="metadata" poster={PROFILE_PHOTO} width="360" height="480">
+            <source src="/profile-wave.webm" type="video/webm" />
+            <source src="/profile-wave.mp4" type="video/mp4" />
+          </video>
+          <span className="profile-hi">Hi! 👋</span>
+        </span>
+      </span>
+    </button>
   );
 };
 
@@ -1053,7 +1108,7 @@ const About = () => (
   <section id="about" className="page-wrap page-top about-page">
     <Reveal>
       <div className="about-head">
-        <Avatar />
+        <ProfileCard />
         <div>
           <h1 className="text-4xl md:text-6xl font-bold text-white tracking-tighter">Eleena</h1>
           <p className="text-emerald-400 font-medium" style={{ marginTop: 6 }}>Full Stack Developer · Founder of Elestack</p>
