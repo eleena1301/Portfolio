@@ -191,14 +191,6 @@ const Styles = () => (
     .gd-placeholder { animation: gdPlaceholder 6s ease-in-out infinite; }
     .gd-query       { animation: gdQuery 6s ease-in-out infinite; }
 
-    /* ---------- CLIENT PROJECT: ENOSH ENGINEERING ---------- */
-    @keyframes enSend {
-      0%, 14%   { transform: scale(1); box-shadow: 0 0 0 0 rgba(16,185,129,0); }
-      20%       { transform: scale(.92); box-shadow: 0 0 0 4px rgba(16,185,129,.35); }
-      28%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(16,185,129,0); }
-    }
-    .en-send { animation: enSend 6s ease-in-out infinite; }
-
     /* ---------- LAYOUT (kept in CSS, not Tailwind) ----------
        These carry media queries, which inline styles can't express — and
        this project's Tailwind build has been dropping some spacing/width
@@ -316,7 +308,7 @@ const Styles = () => (
       .rb-float, .rb-eye, .rb-wave, .rb-hand, .rb-armidle,
       .gc-row, .gc-cell, .gc-flow, .gc-scan,
       .jf-line, .jf-badge, .jf-caret,
-      .gd-tile, .gd-keep, .gd-placeholder, .en-send {
+      .gd-tile, .gd-keep, .gd-placeholder {
         animation: none !important; opacity: 1 !important; transform: none !important;
       }
       .jf-min, .gd-query { display: none !important; }
@@ -651,11 +643,11 @@ const JsonFormatterAnim = () => {
 };
 
 /* ------------------------------------------------------------------
-   PROJECT 3 ANIMATION — the catalog, then a search that filters it.
+   KOZZYGAMES ANIMATION — the catalog, then a search that filters it.
 ------------------------------------------------------------------ */
 const GAMES = ["SNAKE", "TIC TAC TOE", "MAZE", "SPACE", "RUNNER", "+5 SOON"];
 
-const GamesDomAnim = () => {
+const KozzyGamesAnim = () => {
   const steps = ["01 / BROWSE CATALOG", "02 / SEARCH & FILTER", "03 / PLAY IN-PAGE"];
 
   return (
@@ -692,90 +684,6 @@ const GamesDomAnim = () => {
             {g}
           </div>
         ))}
-      </div>
-
-      {/* stepped caption */}
-      <div className="relative h-4 w-full">
-        {steps.map((s, i) => (
-          <span
-            key={s}
-            className="cap absolute inset-x-0 text-center font-mono uppercase tracking-widest text-zinc-500"
-            style={{ animationDelay: `${i * 2}s`, fontSize: 9 }}
-          >
-            {s}
-          </span>
-        ))}
-      </div>
-    </div>
-  );
-};
-
-/* ------------------------------------------------------------------
-   CLIENT PROJECT ANIMATION — Enosh Engineering's enquiry pipeline:
-   the form is sent, a row lands in the tracker sheet, the owner is alerted.
------------------------------------------------------------------- */
-const ENOSH_URL = ""; // add the live site URL here to make the card a link
-
-const SHEET_ROWS = [
-  { who: "A. Verma", status: "Quoted", tone: "text-sky-300" },
-  { who: "R. Singh", status: "Won", tone: "text-emerald-300" },
-];
-
-// Anchor when there's a URL, plain div otherwise (same idea as the GamesDom card)
-const ClientCard = ({ href, children }) => {
-  const className = "group block md:grid grid-cols-12 gap-8 items-center";
-  return href ? (
-    <a href={href} target="_blank" rel="noopener noreferrer" className={className}>{children}</a>
-  ) : (
-    <div className={className}>{children}</div>
-  );
-};
-
-const EnoshAnim = () => {
-  const steps = ["01 / VISITOR ENQUIRES", "02 / LOGGED TO SHEET", "03 / OWNER ALERTED"];
-
-  return (
-    <div className="absolute inset-0 flex flex-col items-center justify-center" style={{ gap: 16 }}>
-      <div className="flex items-center" style={{ gap: 12 }}>
-        {/* enquiry form */}
-        <div className="rounded-lg border border-zinc-700 bg-zinc-900" style={{ width: 92, padding: 8 }}>
-          <p className="font-mono uppercase tracking-widest text-zinc-500" style={{ fontSize: 7, marginBottom: 6 }}>Enquiry</p>
-          {[70, 54, 76].map((w) => (
-            <div key={w} className="rounded-sm bg-zinc-700/70" style={{ width: `${w}%`, height: 4, marginBottom: 5 }} />
-          ))}
-          <div className="rounded-sm border border-zinc-700" style={{ height: 14, marginBottom: 6 }} />
-          <div
-            className="en-send rounded-sm bg-emerald-500/80 text-center font-mono font-bold text-zinc-950"
-            style={{ fontSize: 7, padding: "2px 0" }}
-          >
-            SEND
-          </div>
-        </div>
-
-        <span className="gc-flow font-mono text-emerald-500" style={{ fontSize: 12 }}>→</span>
-
-        {/* tracker sheet */}
-        <div className="relative rounded-lg border border-zinc-700 bg-zinc-900 font-mono" style={{ width: 150, fontSize: 7 }}>
-          <div className="flex justify-between border-b border-zinc-700 text-zinc-500 uppercase tracking-widest" style={{ padding: "5px 8px" }}>
-            <span>Client</span><span>Status</span>
-          </div>
-          {SHEET_ROWS.map((r) => (
-            <div key={r.who} className="flex justify-between border-b border-zinc-800 text-zinc-400" style={{ padding: "4px 8px" }}>
-              <span>{r.who}</span><span className={r.tone}>{r.status}</span>
-            </div>
-          ))}
-          <div className="jf-line flex justify-between bg-emerald-500/10 text-emerald-200" style={{ padding: "4px 8px" }}>
-            <span>New lead</span><span className="text-amber-300">New</span>
-          </div>
-
-          {/* alert badge */}
-          <span
-            className="jf-badge absolute rounded-full border border-emerald-500/60 bg-zinc-950 text-emerald-300 whitespace-nowrap"
-            style={{ right: -8, top: -10, padding: "2px 7px", fontSize: 7 }}
-          >
-            ✉ owner alerted
-          </span>
-        </div>
       </div>
 
       {/* stepped caption */}
@@ -1009,8 +917,8 @@ const Home = () => (
       <Reveal>
         <a href="/projects/" className="store-bundle group">
           <div>
-            <p className="text-lg font-bold text-white group-hover:text-emerald-400 transition-colors">Apps, tools and client work</p>
-            <p className="text-sm text-zinc-400">JSON CSV Visualizer, GamesDom and more.</p>
+            <p className="text-lg font-bold text-white group-hover:text-emerald-400 transition-colors">Apps and tools</p>
+            <p className="text-sm text-zinc-400">JSON CSV Visualizer and KozzyGames.</p>
           </div>
           <span className="btn btn-ghost">See projects →</span>
         </a>
@@ -1020,14 +928,14 @@ const Home = () => (
 );
 
 /* ------------------------------------------------------------------
-   PROJECTS — the apps and client work that used to be the home page.
+   PROJECTS — the apps and tools that used to be on the home page.
 ------------------------------------------------------------------ */
 const Projects = () => (
   <section id="work" className="page-wrap page-top">
     <Reveal>
       <p className="text-sm font-bold text-emerald-500 tracking-widest uppercase">Projects</p>
       <h1 className="text-4xl md:text-6xl font-bold text-white tracking-tighter" style={{ marginTop: 10 }}>
-        Apps, tools &amp; client work
+        Apps &amp; tools
       </h1>
       <p className="text-zinc-400 text-lg leading-relaxed" style={{ marginTop: 16, maxWidth: 620, marginBottom: 96 }}>
         Elestack is my product label and freelance studio. Everything I build on my own ships
@@ -1062,12 +970,12 @@ const Projects = () => (
         </a>
       </Reveal>
 
-      {/* GamesDom — no link yet, so this card is a div, not an anchor */}
+      {/* KozzyGames — no link yet, so this card is a div, not an anchor */}
       <Reveal delay={100}>
         <div className="group block md:grid grid-cols-12 gap-8 items-center">
           <div className="col-span-5 order-2 md:order-1 mt-6 md:mt-0">
             <p className="font-mono text-xs uppercase tracking-widest text-zinc-600 mb-2">An Elestack product</p>
-            <h2 className="text-3xl font-bold text-white mb-4">GamesDom</h2>
+            <h2 className="text-3xl font-bold text-white mb-4">KozzyGames</h2>
             <p className="text-zinc-400 text-lg leading-relaxed mb-5">
               A portal for free browser games - a searchable catalog where every title gets its own page and plays instantly, with nothing to install.
             </p>
@@ -1081,32 +989,9 @@ const Projects = () => (
           </div>
           {/* no hover highlight: the card isn't a link yet */}
           <div className="col-span-7 order-1 md:order-2 bg-zinc-900/50 aspect-video rounded-2xl overflow-hidden border border-zinc-800 relative flex items-center justify-center">
-            <GamesDomAnim />
+            <KozzyGamesAnim />
           </div>
         </div>
-      </Reveal>
-
-      {/* Enosh Engineering — client work; becomes a link once ENOSH_URL is set */}
-      <Reveal delay={100}>
-        <ClientCard href={ENOSH_URL}>
-          <div className="col-span-7 bg-zinc-900/50 aspect-video rounded-2xl overflow-hidden border border-zinc-800 group-hover:border-emerald-500/50 transition-colors relative flex items-center justify-center mb-6 md:mb-0">
-            <EnoshAnim />
-          </div>
-          <div className="col-span-5">
-            <p className="font-mono text-xs uppercase tracking-widest text-zinc-600 mb-2">Client project · Elestack</p>
-            <h2 className="text-3xl font-bold text-white group-hover:text-emerald-400 transition-colors mb-4">Enosh Engineering</h2>
-            <p className="text-zinc-400 text-lg leading-relaxed mb-5">
-              Website and lead automation for a precision machine-component manufacturer. A responsive multi-page site with a client showcase, plus an enquiry pipeline that logs every lead to Google Sheets, alerts the owner, and emails the customer a confirmation.
-            </p>
-            <p className="text-zinc-500 text-sm leading-relaxed mb-6">
-              HTML, Tailwind CSS, JavaScript, Google Apps Script. Spam and offensive-language filtering on both the site and the script.
-            </p>
-            <span className="flex items-center gap-2 text-sm font-bold uppercase tracking-widest text-emerald-500">
-              <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse" />
-              {ENOSH_URL ? <>Live · {ENOSH_URL.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "")} <Arrow /></> : "Deployed · client site"}
-            </span>
-          </div>
-        </ClientCard>
       </Reveal>
     </div>
   </section>
@@ -1125,7 +1010,7 @@ const ROLES = [
     period: "Mar 2026 — Present",
     title: "Freelance Web Developer",
     org: "Elestack",
-    note: "Website and enquiry automation for Enosh Engineering, a precision-component manufacturer.",
+    note: "Websites, web apps and automation for clients.",
   },
   {
     period: "Jul 2025 — Feb 2026",
