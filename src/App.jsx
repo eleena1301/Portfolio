@@ -1,4 +1,5 @@
 import  { useState, useEffect, useRef } from 'react';
+import { STACK } from './stackIcons.js';
 
 /*
   --- CUSTOM REVEAL COMPONENT ---
@@ -288,13 +289,14 @@ const Styles = () => (
       .profile-inner { transition: none; }
     }
     .about-block  { margin-top: 64px; }
-    .about-roles  { display: flex; flex-direction: column; }
-    .about-role   { display: grid; grid-template-columns: 190px 1fr; gap: 24px; padding: 18px 0; border-top: 1px solid #1c2321; }
-    .about-role-date { padding-top: 4px; }
-    .about-two    { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; margin-top: 56px; }
-    .about-chips  { display: flex; flex-wrap: wrap; gap: 8px; }
-    .about-chip   { padding: 4px 10px; }
-    .about-edu    { display: flex; flex-direction: column; gap: 16px; }
+    .about-story  { display: flex; flex-direction: column; gap: 20px; margin-top: 44px; max-width: 720px; }
+    .stack-groups { display: grid; grid-template-columns: 1fr 1fr; gap: 32px 40px; }
+    .stack-grid   { display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 10px; }
+    .stack-tile   { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px;
+                    min-height: 96px; padding: 14px 8px; border-radius: 14px; text-align: center;
+                    background: #141a18; border: 1px solid #1f2723; color: #d4d4d8; font-size: 13px; line-height: 1.25;
+                    transition: border-color .25s, transform .25s; }
+    .stack-tile:hover { border-color: rgba(16,185,129,.5); transform: translateY(-2px); }
 
     /* ---------- MOBILE ---------- */
     @media (max-width: 767px) {
@@ -307,8 +309,9 @@ const Styles = () => (
       .store-grid { grid-template-columns: 1fr; gap: 22px; }
       .home-hero  { padding-top: 128px; }
       .page-top   { padding-top: 120px; }
-      .about-two  { grid-template-columns: 1fr; gap: 40px; }
-      .about-role { grid-template-columns: 1fr; gap: 6px; }
+      .stack-groups { grid-template-columns: 1fr; gap: 28px; }
+      .stack-grid   { grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); }
+      .stack-tile   { min-height: 84px; font-size: 12px; }
       .about-head { gap: 20px; }
       .profile-card { width: 112px; height: 112px; }
       .profile-hi   { font-size: 10px; bottom: 8px; }
@@ -835,42 +838,21 @@ const Projects = () => (
 );
 
 /* ------------------------------------------------------------------
-   ABOUT — kept short on purpose. Everything here comes from the
-   resume; keep the two in sync.
+   ABOUT — profile card, a short written story (experience and
+   education, no college names) and the stack.
    Profile card files live in public/: profile.webp (front, 3:4) and
    profile-wave.webm / .mp4 (the 3-second wave on the back).
 ------------------------------------------------------------------ */
 const PROFILE_PHOTO = "/profile.webp";
 
-const ROLES = [
-  {
-    period: "Mar 2026 — Present",
-    title: "Freelance Web Developer",
-    org: "Elestack",
-    note: "Websites, web apps and automation for clients.",
-  },
-  {
-    period: "Jul 2025 — Feb 2026",
-    title: "Assistant Software Developer",
-    org: "Dr. Herald Innovations",
-    note: "Built the company website and an Android music-streaming prototype.",
-  },
-  {
-    period: "Jul — Aug 2023",
-    title: "Web Development Intern",
-    org: "Academor",
-    note: "Built a 7-day weather forecast site on the OpenWeatherMap API.",
-  },
-];
-
-const SKILLS = [
-  "JavaScript", "Python", "HTML", "CSS", "React", "Tailwind CSS", "Flask", "Node.js",
-  "PostgreSQL", "MySQL", "Git", "Figma", "Google Apps Script",
-];
-
-const EDUCATION = [
-  { degree: "Master of Computer Applications", school: "K.R. Mangalam University, Gurugram", period: "2022 — 2024" },
-  { degree: "Bachelor of Computer Applications", school: "St. Xavier's College, Jaipur", period: "2018 — 2021" },
+// One written story in place of separate experience and education lists.
+// College names are left out on purpose. Keep in sync with the resume.
+const STORY = [
+  "I'm a full stack developer who builds websites, web apps and the automation that keeps them running. I studied computer applications at both levels, with a Bachelor of Computer Applications (2018–2021) followed by a Master of Computer Applications (2022–2024).",
+  "In the summer of 2023 I interned as a web developer at Academor, where I built a weather forecast website that shows a 7-day outlook for cities using the OpenWeatherMap API. I also completed a machine learning internship at Cognifyz Technologies, collecting, cleaning and analysing datasets in Python, which gave me a lasting interest in the data side of an app, not just its interface.",
+  "From July 2025 to February 2026 I worked as an assistant software developer at Dr. Herald Innovations. I built the company's website and an Android prototype for instrumental and meditative music streaming, and worked across the whole stack: the interface, the APIs, user authentication, testing and deployment planning.",
+  "Since March 2026 I've been freelancing under Elestack, building websites, web apps and automation for clients. Elestack is also home to my own products: ready-to-use website templates built with HTML and Tailwind CSS, resume templates for Microsoft Word, JSON CSV Visualizer, a set of data tools that run entirely in the browser, and Kozzy Games, a portal of free browser games.",
+  "Day to day I work with HTML, CSS, JavaScript, React and Tailwind CSS on the front end, Python with Flask and Node.js on the back end, PostgreSQL and MySQL for data, and Google Apps Script when a business process needs automating.",
 ];
 
 /* Profile card: the picture on the front; hover (or tap on a phone) flips
@@ -936,49 +918,31 @@ const About = () => (
           <p className="text-emerald-400 font-medium" style={{ marginTop: 6 }}>Full Stack Developer · Founder of Elestack</p>
         </div>
       </div>
-      <p className="text-lg md:text-xl text-zinc-300 leading-relaxed" style={{ marginTop: 40, maxWidth: 680 }}>
-        I build websites, web apps and the automation behind them. Through Elestack I sell
-        ready-to-use website and resume templates and take on freelance projects.
-      </p>
     </Reveal>
 
     <Reveal delay={100}>
-      <div className="about-block">
-        <AboutLabel>Experience</AboutLabel>
-        <div className="about-roles">
-          {ROLES.map((r) => (
-            <div key={r.title} className="about-role">
-              <p className="font-mono text-xs uppercase tracking-widest text-zinc-500 about-role-date">{r.period}</p>
-              <div>
-                <p className="text-white font-semibold">{r.title} <span className="text-emerald-400 font-normal">· {r.org}</span></p>
-                <p className="text-zinc-400" style={{ marginTop: 4 }}>{r.note}</p>
-              </div>
-            </div>
-          ))}
-        </div>
+      <div className="about-story text-lg leading-relaxed text-zinc-300">
+        {STORY.map((p) => <p key={p.slice(0, 24)}>{p}</p>)}
       </div>
     </Reveal>
 
     <Reveal delay={100}>
-      <div className="about-two">
-        <div>
-          <AboutLabel>Skills</AboutLabel>
-          <div className="about-chips">
-            {SKILLS.map((s) => (
-              <span key={s} className="about-chip rounded-full border border-zinc-800 bg-zinc-900/60 font-mono text-xs text-zinc-300">{s}</span>
-            ))}
-          </div>
-        </div>
-        <div>
-          <AboutLabel>Education</AboutLabel>
-          <div className="about-edu">
-            {EDUCATION.map((e) => (
-              <div key={e.degree}>
-                <p className="text-white font-semibold">{e.degree}</p>
-                <p className="text-sm text-zinc-400">{e.school} · {e.period}</p>
+      <div className="about-block">
+        <AboutLabel>Stack</AboutLabel>
+        <div className="stack-groups">
+          {STACK.map((g) => (
+            <div key={g.group}>
+              <p className="text-sm text-emerald-400 font-medium" style={{ marginBottom: 10 }}>{g.group}</p>
+              <div className="stack-grid">
+                {g.items.map((t) => (
+                  <div key={t.name} className="stack-tile">
+                    <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" fill={t.color}><path d={t.path} /></svg>
+                    <span>{t.name}</span>
+                  </div>
+                ))}
               </div>
-            ))}
-          </div>
+            </div>
+          ))}
         </div>
       </div>
     </Reveal>
