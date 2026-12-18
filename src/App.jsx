@@ -256,20 +256,27 @@ const Styles = () => (
     .about-head   { display: flex; align-items: center; gap: 36px; }
 
     /* profile card — flips on hover / tap */
-    .profile-card  { width: 168px; height: 224px; flex-shrink: 0; perspective: 900px; padding: 0;
+    .profile-card  { width: 168px; height: 168px; flex-shrink: 0; perspective: 900px; padding: 0;
                      background: none; border: 0; cursor: pointer; display: block; }
     .profile-inner { position: relative; display: block; width: 100%; height: 100%; transform-style: preserve-3d;
                      transition: transform .7s cubic-bezier(.2,.7,.3,1); }
     .profile-card.is-flipped .profile-inner { transform: rotateY(180deg); }
-    .profile-face  { position: absolute; inset: 0; display: block; overflow: hidden; border-radius: 20px;
+    .profile-face  { position: absolute; inset: 0; display: block; overflow: hidden; border-radius: 999px;
                      backface-visibility: hidden; -webkit-backface-visibility: hidden;
                      border: 2px solid rgba(16,185,129,.5);
                      box-shadow: 0 18px 40px rgba(0,0,0,.45), 0 0 0 6px rgba(16,185,129,.07); }
     .profile-face img, .profile-face video { width: 100%; height: 100%; object-fit: cover; display: block; }
     .profile-back  { transform: rotateY(180deg); border-color: rgba(52,211,153,.9); }
-    .profile-hi    { position: absolute; left: 10px; bottom: 10px; padding: 3px 10px; border-radius: 999px;
+    .profile-hi    { position: absolute; left: 50%; bottom: 12px; transform: translateX(-50%); padding: 2px 9px; border-radius: 999px;
                      background: rgba(11,15,14,.8); color: #6ee7b7; font-size: 12px; font-weight: 700; }
-    .profile-card:focus-visible { outline: 2px solid #34d399; outline-offset: 6px; border-radius: 22px; }
+    /* JSON CSV card: promo video in a phone frame beside the animation */
+    .jcv-anim  { position: absolute; top: 0; bottom: 0; left: 0; right: 34%; }
+    .jcv-phone { position: absolute; top: 6%; bottom: 6%; right: 5%; aspect-ratio: 9 / 16; border-radius: 18px;
+                 overflow: hidden; background: #0b0f0e; border: 3px solid #27272a;
+                 box-shadow: 0 16px 40px rgba(0,0,0,.5); transition: border-color .3s; }
+    .group:hover .jcv-phone { border-color: rgba(16,185,129,.6); }
+    .jcv-phone video { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .profile-card:focus-visible { outline: 2px solid #34d399; outline-offset: 6px; border-radius: 999px; }
     @media (prefers-reduced-motion: reduce) {
       .profile-inner { transition: none; }
     }
@@ -296,8 +303,11 @@ const Styles = () => (
       .about-two  { grid-template-columns: 1fr; gap: 40px; }
       .about-role { grid-template-columns: 1fr; gap: 6px; }
       .about-head { gap: 20px; }
-      .profile-card { width: 120px; height: 160px; }
-      .profile-face { border-radius: 16px; }
+      .profile-card { width: 112px; height: 112px; }
+      .profile-hi   { font-size: 10px; bottom: 8px; }
+      /* the animation needs the full width, so phones get the promo on its own */
+      .jcv-anim  { display: none; }
+      .jcv-phone { right: 50%; transform: translateX(50%); }
     }
     /* the Store button is repeated in the hero, so it gives way first */
     @media (max-width: 420px) {
@@ -767,6 +777,7 @@ const ToolShowcase = () => {
    (elestack.gumroad.com/l/<slug>).
 ------------------------------------------------------------------ */
 const STORE_URL = "https://elestack.gumroad.com";
+const YOUTUBE_URL = "https://www.youtube.com/@elestack";
 const gumroad = (slug) => `${STORE_URL}/l/${slug}`;
 
 const WEBSITES = [
@@ -942,6 +953,32 @@ const Home = () => (
   </>
 );
 
+/* JSON CSV Visualizer promo (public/work/jsoncsv-promo.*). Plays only
+   while it's on screen, so it doesn't use data or CPU out of view. */
+const PromoPhone = () => {
+  const ref = useRef(null);
+
+  useEffect(() => {
+    const v = ref.current;
+    if (!v) return;
+    const io = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) v.play().catch(() => {});
+      else v.pause();
+    }, { threshold: 0.3 });
+    io.observe(v);
+    return () => io.disconnect();
+  }, []);
+
+  return (
+    <div className="jcv-phone">
+      <video ref={ref} muted loop playsInline preload="metadata" poster="/work/jsoncsv-promo.webp" width="360" height="640" aria-label="JSON CSV Visualizer promo video">
+        <source src="/work/jsoncsv-promo.mp4" type="video/mp4" />
+        <source src="/work/jsoncsv-promo.webm" type="video/webm" />
+      </video>
+    </div>
+  );
+};
+
 /* ------------------------------------------------------------------
    PROJECTS — the apps and tools that used to be on the home page.
 ------------------------------------------------------------------ */
@@ -969,7 +1006,8 @@ const Projects = () => (
           className="group block md:grid grid-cols-12 gap-8 items-center"
         >
           <div className="col-span-7 bg-zinc-900/50 aspect-video rounded-2xl overflow-hidden border border-zinc-800 group-hover:border-emerald-500/50 transition-colors relative flex items-center justify-center mb-6 md:mb-0">
-            <ToolShowcase />
+            <div className="jcv-anim"><ToolShowcase /></div>
+            <PromoPhone />
           </div>
           <div className="col-span-5">
             <p className="font-mono text-xs uppercase tracking-widest text-zinc-600 mb-2">An Elestack product</p>
@@ -1086,10 +1124,10 @@ const ProfileCard = () => {
     >
       <span className="profile-inner">
         <span className="profile-face">
-          <img src={PROFILE_PHOTO} alt="" width="480" height="640" />
+          <img src={PROFILE_PHOTO} alt="" width="480" height="480" />
         </span>
         <span className="profile-face profile-back">
-          <video ref={video} muted loop playsInline preload="metadata" poster={PROFILE_PHOTO} width="360" height="480">
+          <video ref={video} muted loop playsInline preload="metadata" poster={PROFILE_PHOTO} width="360" height="360">
             <source src="/profile-wave.webm" type="video/webm" />
             <source src="/profile-wave.mp4" type="video/mp4" />
           </video>
@@ -1237,6 +1275,7 @@ const Footer = () => (
           <a href={STORE_URL} target="_blank" rel="noopener noreferrer" className="text-zinc-400 hover:text-white hover:-translate-y-1 transition-all">Gumroad</a>
           <a href="https://github.com/eleena1301" target="_blank" rel="noopener noreferrer" className="text-zinc-400 hover:text-white hover:-translate-y-1 transition-all">GitHub</a>
           <a href="https://linkedin.com/in/eleena1301" target="_blank" rel="noopener noreferrer" className="text-zinc-400 hover:text-white hover:-translate-y-1 transition-all">LinkedIn</a>
+          <a href={YOUTUBE_URL} target="_blank" rel="noopener noreferrer" className="text-zinc-400 hover:text-white hover:-translate-y-1 transition-all">YouTube</a>
         </div>
       </Reveal>
     </div>
