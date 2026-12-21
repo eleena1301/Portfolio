@@ -206,16 +206,16 @@ const Styles = () => (
     section[id] { scroll-margin-top: 72px; }
     .nav-bar   { height: 64px; padding: 0 24px; border-bottom: 1px solid transparent;
                  transition: background-color .4s ease, border-color .4s ease; }
-    .nav-bar.is-scrolled { background-color: rgba(11,15,14,.8); border-color: #1c2321;
+    .nav-bar.is-scrolled { background-color: rgba(11,14,18,.8); border-color: #1c2128;
                            backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
     .nav-links { gap: 32px; }
 
     /* ---------- BRAND ----------
-       Same green-black and emerald as the logo, Gumroad and YouTube art. */
-    .site      { background-color: #0b0f0e; min-height: 100svh; }
+       Blue-black with a light-blue (sky) accent. */
+    .site      { background-color: #0b0e12; min-height: 100svh; }
     .site-glow { background:
-                   radial-gradient(60% 45% at 50% -5%, rgba(16,185,129,.13), transparent 70%),
-                   radial-gradient(40% 35% at 100% 100%, rgba(16,185,129,.06), transparent 70%); }
+                   radial-gradient(60% 45% at 50% -5%, rgba(14,165,233,.13), transparent 70%),
+                   radial-gradient(40% 35% at 100% 100%, rgba(14,165,233,.06), transparent 70%); }
 
     /* ---------- PAGE LAYOUT ---------- */
     .page-wrap { max-width: 1120px; margin: 0 auto; padding-left: 24px; padding-right: 24px; }
@@ -225,10 +225,10 @@ const Styles = () => (
     .btn       { display: inline-flex; align-items: center; gap: 8px; border-radius: 999px;
                  padding: 9px 18px; font-size: 14px; font-weight: 600; white-space: nowrap;
                  border: 1px solid transparent; transition: background-color .2s, border-color .2s, color .2s; }
-    .btn-solid { background: #10b981; color: #04130d; }
-    .btn-solid:hover { background: #34d399; }
+    .btn-solid { background: #0ea5e9; color: #040d13; }
+    .btn-solid:hover { background: #38bdf8; }
     .btn-ghost { border-color: #27272a; color: #e4e4e7; }
-    .btn-ghost:hover { border-color: rgba(16,185,129,.6); color: #6ee7b7; }
+    .btn-ghost:hover { border-color: rgba(14,165,233,.6); color: #7dd3fc; }
     .btn-lg    { padding: 13px 24px; font-size: 15px; }
     .btn-sm    { padding: 6px 14px; font-size: 12px; }
 
@@ -237,20 +237,20 @@ const Styles = () => (
     .store-section { padding-top: 96px; }
     .store-grid    { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin-top: 40px; }
     .store-card    { height: 100%; display: flex; flex-direction: column; border-radius: 18px; overflow: hidden;
-                     border: 1px solid #1f2523; background: rgba(20,26,24,.6); transition: border-color .3s, transform .3s; }
-    .store-card:hover { border-color: rgba(16,185,129,.45); transform: translateY(-3px); }
-    .store-shot    { display: block; aspect-ratio: 16 / 9; overflow: hidden; background: #111715; }
+                     border: 1px solid #1f242a; background: rgba(20,24,29,.6); transition: border-color .3s, transform .3s; }
+    .store-card:hover { border-color: rgba(14,165,233,.45); transform: translateY(-3px); }
+    .store-shot    { display: block; aspect-ratio: 16 / 9; overflow: hidden; background: #111519; }
     .store-shot img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s ease; }
     .store-card:hover .store-shot img { transform: scale(1.03); }
     .store-body    { display: flex; flex-direction: column; gap: 10px; padding: 22px 24px 24px; flex: 1; }
     .store-head    { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-    .store-price   { padding: 3px 10px; border-radius: 999px; color: #e4e4e7; background: #1c2321; }
-    .store-price.is-free { color: #04130d; background: #6ee7b7; }
+    .store-price   { padding: 3px 10px; border-radius: 999px; color: #e4e4e7; background: #1c2128; }
+    .store-price.is-free { color: #040d13; background: #7dd3fc; }
     .store-links   { display: flex; flex-wrap: wrap; gap: 10px; margin-top: auto; padding-top: 8px; }
     .store-bundle  { display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap;
                      margin-top: 28px; padding: 22px 26px; border-radius: 18px;
-                     border: 1px solid rgba(16,185,129,.35); background: rgba(16,185,129,.06); transition: border-color .3s; }
-    .store-bundle:hover { border-color: rgba(16,185,129,.7); }
+                     border: 1px solid rgba(14,165,233,.35); background: rgba(14,165,233,.06); transition: border-color .3s; }
+    .store-bundle:hover { border-color: rgba(14,165,233,.7); }
 
     /* ---------- ABOUT ---------- */
     .about-page   { max-width: 880px; }
@@ -264,27 +264,27 @@ const Styles = () => (
     .profile-card.is-flipped .profile-inner { transform: rotateY(180deg); }
     .profile-face  { position: absolute; inset: 0; display: block; overflow: hidden; border-radius: 999px;
                      backface-visibility: hidden; -webkit-backface-visibility: hidden;
-                     border: 2px solid rgba(16,185,129,.5);
-                     box-shadow: 0 18px 40px rgba(0,0,0,.45), 0 0 0 6px rgba(16,185,129,.07); }
+                     border: 2px solid rgba(14,165,233,.5);
+                     box-shadow: 0 18px 40px rgba(0,0,0,.45), 0 0 0 6px rgba(14,165,233,.07); }
     .profile-face img, .profile-face video { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .profile-back  { transform: rotateY(180deg); border-color: rgba(52,211,153,.9); }
+    .profile-back  { transform: rotateY(180deg); border-color: rgba(56,189,248,.9); }
     .profile-hi    { position: absolute; left: 50%; bottom: 12px; transform: translateX(-50%); padding: 2px 9px; border-radius: 999px;
-                     background: rgba(11,15,14,.8); color: #6ee7b7; font-size: 12px; font-weight: 700; }
+                     background: rgba(11,14,18,.8); color: #7dd3fc; font-size: 12px; font-weight: 700; }
     /* JSON CSV card: promo video in a phone frame beside the animation */
     .jcv-stage  { position: absolute; inset: 0; }
     .jcv-laptop { position: absolute; left: 6%; top: 11%; width: 72%; }
     .jcv-screen { aspect-ratio: 16 / 10; border: 6px solid #1c1f22; border-bottom-width: 9px; border-radius: 10px 10px 0 0;
-                  overflow: hidden; background: #0b0f0e; box-shadow: 0 0 0 1px #2c3136; transition: box-shadow .3s; }
-    .group:hover .jcv-screen { box-shadow: 0 0 0 1px rgba(16,185,129,.6); }
+                  overflow: hidden; background: #0b0e12; box-shadow: 0 0 0 1px #2c3136; transition: box-shadow .3s; }
+    .group:hover .jcv-screen { box-shadow: 0 0 0 1px rgba(14,165,233,.6); }
     .jcv-screen video { width: 100%; height: 100%; object-fit: cover; display: block; }
     .jcv-base   { height: 9px; margin: 0 -7%; border-radius: 0 0 10px 10px;
                   background: linear-gradient(#3a3f44, #24282c); box-shadow: 0 10px 24px rgba(0,0,0,.5); }
     .jcv-phone { position: absolute; top: 9%; bottom: 7%; right: 6%; aspect-ratio: 9 / 16; border-radius: 18px;
-                 overflow: hidden; background: #0b0f0e; border: 3px solid #27272a;
+                 overflow: hidden; background: #0b0e12; border: 3px solid #27272a;
                  box-shadow: 0 16px 40px rgba(0,0,0,.5); transition: border-color .3s; }
-    .group:hover .jcv-phone { border-color: rgba(16,185,129,.6); }
+    .group:hover .jcv-phone { border-color: rgba(14,165,233,.6); }
     .jcv-phone video { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .profile-card:focus-visible { outline: 2px solid #34d399; outline-offset: 6px; border-radius: 999px; }
+    .profile-card:focus-visible { outline: 2px solid #38bdf8; outline-offset: 6px; border-radius: 999px; }
     @media (prefers-reduced-motion: reduce) {
       .profile-inner { transition: none; }
     }
@@ -294,9 +294,9 @@ const Styles = () => (
     .stack-grid   { display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 10px; }
     .stack-tile   { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px;
                     min-height: 96px; padding: 14px 8px; border-radius: 14px; text-align: center;
-                    background: #141a18; border: 1px solid #1f2723; color: #d4d4d8; font-size: 13px; line-height: 1.25;
+                    background: #14181d; border: 1px solid #1f242b; color: #d4d4d8; font-size: 13px; line-height: 1.25;
                     transition: border-color .25s, transform .25s; }
-    .stack-tile:hover { border-color: rgba(16,185,129,.5); transform: translateY(-2px); }
+    .stack-tile:hover { border-color: rgba(14,165,233,.5); transform: translateY(-2px); }
 
     /* ---------- MOBILE ---------- */
     @media (max-width: 767px) {
@@ -432,15 +432,15 @@ const RobotArm = ({ x, rest, waving = false }) => (
 /* ------------------------------------------------------------------
    ROBOT 3D — the easter egg. Fixed three-quarter pose with an idle
    float, and he waves every few seconds. Hovering turns him to face
-   you and lights the emerald bits.
+   you and lights the blue bits.
 ------------------------------------------------------------------ */
 const Robot3D = () => {
-  const emerald = {
-    front: "#10b981",
-    back: "#047857",
-    side: "#059669",
-    top: "#34d399",
-    bottom: "#065f46",
+  const accent = {
+    front: "#0ea5e9",
+    back: "#0369a1",
+    side: "#0284c7",
+    top: "#38bdf8",
+    bottom: "#075985",
   };
 
   // Head shell is lighter than the body so the face has something to
@@ -461,8 +461,8 @@ const Robot3D = () => {
       style={{
         left: "50%", top: "50%", width: 11, height: 11,
         marginLeft: -5.5, marginTop: -9.5, borderRadius: 999,
-        backgroundColor: "#34d399",
-        boxShadow: "0 0 8px 1px rgba(52,211,153,.8)",
+        backgroundColor: "#38bdf8",
+        boxShadow: "0 0 8px 1px rgba(56,189,248,.8)",
         transition: "filter .4s ease",
       }}
     />
@@ -486,7 +486,7 @@ const Robot3D = () => {
         <div className="rb-pose absolute inset-0">
           {/* antenna */}
           <Box3D w={3} h={12} d={3} pos="translateY(-47px)" />
-          <Box3D w={7} h={7} d={7} pos="translateY(-55px)" shade={emerald} glow />
+          <Box3D w={7} h={7} d={7} pos="translateY(-55px)" shade={accent} glow />
 
           {/* head */}
           <Box3D w={36} h={28} d={28} pos="translateY(-28px)" shade={shell} />
@@ -508,8 +508,8 @@ const Robot3D = () => {
               className="absolute"
               style={{
                 left: 1, top: 0, width: 28, height: 15, borderRadius: 6,
-                backgroundColor: "#080c0a",
-                boxShadow: "inset 0 1px 3px rgba(0,0,0,.9), 0 0 0 1px rgba(52,211,153,.3)",
+                backgroundColor: "#080a0c",
+                boxShadow: "inset 0 1px 3px rgba(0,0,0,.9), 0 0 0 1px rgba(56,189,248,.3)",
               }}
             >
               {/* No box-shadow on the eyes: a 6px glow either side of a
@@ -521,7 +521,7 @@ const Robot3D = () => {
                   className="absolute rb-glow rb-eye"
                   style={{
                     left, top: 4, width: 7, height: 7, borderRadius: 999,
-                    backgroundColor: "#6ee7b7",
+                    backgroundColor: "#7dd3fc",
                     transition: "filter .4s ease",
                   }}
                 />
@@ -638,7 +638,7 @@ const ProductCard = ({ p }) => (
 const BundleCallout = ({ slug, title, note, price }) => (
   <a href={gumroad(slug)} target="_blank" rel="noopener noreferrer" className="store-bundle group">
     <div>
-      <p className="text-lg font-bold text-white group-hover:text-emerald-400 transition-colors">{title}</p>
+      <p className="text-lg font-bold text-white group-hover:text-sky-400 transition-colors">{title}</p>
       <p className="text-sm text-zinc-400">{note}</p>
     </div>
     <span className="btn btn-solid">{price} on Gumroad <Arrow /></span>
@@ -648,7 +648,7 @@ const BundleCallout = ({ slug, title, note, price }) => (
 const StoreSection = ({ id, label, title, intro, children }) => (
   <section id={id} className="page-wrap store-section">
     <Reveal>
-      <p className="text-sm font-bold text-emerald-500 tracking-widest uppercase">{label}</p>
+      <p className="text-sm font-bold text-sky-500 tracking-widest uppercase">{label}</p>
       <h3 className="text-3xl md:text-4xl font-bold text-white tracking-tight" style={{ marginTop: 10 }}>{title}</h3>
       <p className="text-zinc-400 text-lg" style={{ marginTop: 10, maxWidth: 620 }}>{intro}</p>
     </Reveal>
@@ -667,7 +667,7 @@ const Home = () => (
       </Reveal>
       <Reveal delay={250}>
         <h1 className="text-5xl md:text-7xl font-bold text-white tracking-tighter leading-none">
-          Website &amp; resume templates, <span className="text-emerald-400">ready to use.</span>
+          Website &amp; resume templates, <span className="text-sky-400">ready to use.</span>
         </h1>
       </Reveal>
       <Reveal delay={400}>
@@ -722,7 +722,7 @@ const Home = () => (
       <Reveal>
         <a href="/projects/" className="store-bundle group">
           <div>
-            <p className="text-lg font-bold text-white group-hover:text-emerald-400 transition-colors">Apps and tools</p>
+            <p className="text-lg font-bold text-white group-hover:text-sky-400 transition-colors">Apps and tools</p>
             <p className="text-sm text-zinc-400">JSON CSV Visualizer and KozzyGames.</p>
           </div>
           <span className="btn btn-ghost">See projects →</span>
@@ -773,7 +773,7 @@ const DeviceShowcase = ({ laptop, phone, label }) => {
 const Projects = () => (
   <section id="work" className="page-wrap page-top">
     <Reveal>
-      <p className="text-sm font-bold text-emerald-500 tracking-widest uppercase">Projects</p>
+      <p className="text-sm font-bold text-sky-500 tracking-widest uppercase">Projects</p>
       <h1 className="text-4xl md:text-6xl font-bold text-white tracking-tighter" style={{ marginTop: 10 }}>
         Apps &amp; tools
       </h1>
@@ -798,12 +798,12 @@ const Projects = () => (
           </div>
           <div className="col-span-5">
             <p className="font-mono text-xs uppercase tracking-widest text-zinc-600 mb-2">An Elestack product</p>
-            <h2 className="text-3xl font-bold text-white group-hover:text-emerald-400 transition-colors mb-4">JSON CSV Visualizer</h2>
+            <h2 className="text-3xl font-bold text-white group-hover:text-sky-400 transition-colors mb-4">JSON CSV Visualizer</h2>
             <p className="text-zinc-400 text-lg leading-relaxed mb-6">
               A toolkit for everyday developer chores: convert structured data between JSON and CSV, and beautify or validate minified payloads. Every tool runs entirely in the browser, so nothing you paste is ever sent to a server.
             </p>
-            <span className="flex items-center gap-2 text-sm font-bold uppercase tracking-widest text-emerald-500">
-              <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse" />
+            <span className="flex items-center gap-2 text-sm font-bold uppercase tracking-widest text-sky-500">
+              <span className="h-1.5 w-1.5 rounded-full bg-sky-500 animate-pulse" />
               Live · jsoncsvvisualizer.com <Arrow />
             </span>
           </div>
@@ -915,7 +915,7 @@ const About = () => (
         <ProfileCard />
         <div>
           <h1 className="text-4xl md:text-6xl font-bold text-white tracking-tighter">Eleena</h1>
-          <p className="text-emerald-400 font-medium" style={{ marginTop: 6 }}>Full Stack Developer · Founder of Elestack</p>
+          <p className="text-sky-400 font-medium" style={{ marginTop: 6 }}>Full Stack Developer · Founder of Elestack</p>
         </div>
       </div>
     </Reveal>
@@ -932,7 +932,7 @@ const About = () => (
         <div className="stack-groups">
           {STACK.map((g) => (
             <div key={g.group}>
-              <p className="text-sm text-emerald-400 font-medium" style={{ marginBottom: 10 }}>{g.group}</p>
+              <p className="text-sm text-sky-400 font-medium" style={{ marginBottom: 10 }}>{g.group}</p>
               <div className="stack-grid">
                 {g.items.map((t) => (
                   <div key={t.name} className="stack-tile">
@@ -988,7 +988,7 @@ const Nav = ({ page }) => {
               href={l.href}
               aria-current={page === l.key ? "page" : undefined}
               className={`font-mono text-xs uppercase tracking-widest transition-colors ${
-                page === l.key ? "text-emerald-400" : "text-zinc-400 hover:text-emerald-400"
+                page === l.key ? "text-sky-400" : "text-zinc-400 hover:text-sky-400"
               }`}
             >
               {l.label}
@@ -1014,7 +1014,7 @@ const Footer = () => (
       <Reveal>
         <div className="text-center md:text-left">
           <h4 className="text-2xl font-bold text-white mb-2">Let's build something.</h4>
-          <a href="mailto:info@elestack.com" className="text-zinc-400 hover:text-emerald-400 transition-colors">info@elestack.com</a>
+          <a href="mailto:info@elestack.com" className="text-zinc-400 hover:text-sky-400 transition-colors">info@elestack.com</a>
         </div>
       </Reveal>
 
@@ -1045,14 +1045,14 @@ export default function App() {
   const page = currentPage();
 
   return (
-    <div className="site text-zinc-300 font-sans selection:bg-emerald-500/30 overflow-x-hidden">
+    <div className="site text-zinc-300 font-sans selection:bg-sky-500/30 overflow-x-hidden">
       {/* overflow-x-hidden: absolutely-positioned decoration (the robot, the
         tooltip) can extend past the viewport on narrow screens, and any
         overflow gives the whole page a horizontal scrollbar. */}
       <Styles />
       <Nav page={page} />
 
-      {/* brand glow, same green-black as the YouTube banner */}
+      {/* brand glow, light blue on blue-black */}
       <div className="site-glow fixed inset-0 z-0 pointer-events-none" />
 
       <main className="relative z-10">
