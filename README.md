@@ -2,7 +2,7 @@
 
 Personal portfolio site for Eleena, Full Stack Developer. Live at [elestack.com](https://elestack.com).
 
-Built with React, Vite, and Tailwind CSS.
+Built with Next.js (App Router), React and Tailwind CSS, exported as a static site.
 
 ## Run locally
 
@@ -17,4 +17,6 @@ npm run dev
 npm run build
 ```
 
-The production build is written to `dist/`.
+The static site is written to `dist/` (`output: "export"` in `next.config.mjs`). Preview it with `npm start`.
+
+

@@ -1,0 +1,311 @@
+@import "tailwindcss";
+
+/* Site-wide styles. Tailwind has no built-in utilities for the 3D robot,
+   the custom keyframe timelines or the media-query layout below. */
+
+/* ---------- 3D ROBOT ---------- */
+@keyframes rbFloat {
+  0%, 100% { transform: translateY(0px); }
+  50%      { transform: translateY(-8px); }
+}
+@keyframes rbShadow {
+  0%, 100% { transform: translateX(-50%) scaleX(1);    opacity: .35; }
+  50%      { transform: translateX(-50%) scaleX(0.82); opacity: .18; }
+}
+/* opacity only — the eyes carry an inline 3D transform that an
+   animated transform would clobber */
+@keyframes rbBlink {
+  0%, 92%, 100% { opacity: 1; }
+  95%           { opacity: .12; }
+}
+/* Arm pivots rotate about the shoulder; the hand adds a counter-
+   oscillation so the wave reads as a wrist flick, not a stiff swing. */
+@keyframes rbWave {
+  0%, 50%   { transform: rotateZ(-6deg); }
+  57%       { transform: rotateZ(-148deg); }
+  63%       { transform: rotateZ(-124deg); }
+  69%       { transform: rotateZ(-156deg); }
+  75%       { transform: rotateZ(-124deg); }
+  81%       { transform: rotateZ(-156deg); }
+  87%       { transform: rotateZ(-138deg); }
+  95%, 100% { transform: rotateZ(-6deg); }
+}
+@keyframes rbHand {
+  0%, 52%   { transform: rotateZ(0deg); }
+  60%       { transform: rotateZ(16deg); }
+  66%       { transform: rotateZ(-16deg); }
+  72%       { transform: rotateZ(16deg); }
+  78%       { transform: rotateZ(-16deg); }
+  84%       { transform: rotateZ(16deg); }
+  92%, 100% { transform: rotateZ(0deg); }
+}
+@keyframes rbArmIdle {
+  0%, 100% { transform: rotateZ(6deg); }
+  50%      { transform: rotateZ(11deg); }
+}
+.rb-stage   { perspective: 620px; }
+.rb-float   { animation: rbFloat 3.4s ease-in-out infinite; transform-style: preserve-3d; }
+/* fixed three-quarter pose — enough yaw to show the box depth,
+   shallow enough to keep the face readable */
+.rb-pose    { transform: rotateX(-8deg) rotateY(-18deg) scale(1.3); transform-style: preserve-3d;
+              transition: transform .8s cubic-bezier(.2,.7,.3,1); }
+.rb-part    { transform-style: preserve-3d; }
+/* the hairline keeps limb edges legible against a near-black page */
+.rb-face    { position: absolute; left: 50%; top: 50%;
+              box-shadow: inset 0 0 0 1px rgba(255,255,255,.07);
+              transition: box-shadow .5s ease, background-color .5s ease, filter .5s ease; }
+.rb-eye     { animation: rbBlink 4s ease-in-out infinite; }
+.rb-wave    { animation: rbWave 5s ease-in-out infinite; transform-style: preserve-3d; }
+.rb-hand    { animation: rbHand 5s ease-in-out infinite; transform-style: preserve-3d; }
+.rb-armidle { animation: rbArmIdle 5s ease-in-out infinite; transform-style: preserve-3d; }
+.rb-wrap:hover .rb-pose  { transform: rotateX(-3deg) rotateY(0deg) scale(1.36); }
+.rb-wrap:hover .rb-wave,
+.rb-wrap:hover .rb-hand  { animation-duration: 2.2s; }
+/* brightness() rather than overriding colour + shadow: each light
+   keeps its own hue and glow radius instead of every one blowing out
+   to the same wash and bleeding into its neighbour */
+.rb-wrap:hover .rb-glow  { filter: brightness(1.35); }
+
+/* ---------- SHARED CAPTION CYCLE (6s loop, 3 steps) ---------- */
+@keyframes capCycle {
+  0%          { opacity: 0; transform: translateY(4px); }
+  3%, 28%     { opacity: 1; transform: translateY(0); }
+  33%, 100%   { opacity: 0; transform: translateY(-4px); }
+}
+.cap { animation: capCycle 6s ease-in-out infinite; }
+
+/* ---------- PROJECT 1: GRID CONVERTER ---------- */
+@keyframes gcRow {
+  0%        { opacity: 0; transform: translateX(-26px); }
+  7%, 38%   { opacity: 1; transform: translateX(0); }
+  48%       { opacity: 0; transform: translateX(26px) scale(.92); }
+  100%      { opacity: 0; transform: translateX(-26px); }
+}
+@keyframes gcCell {
+  0%, 44%   { opacity: 0; transform: scale(.35); }
+  52%       { opacity: 1; transform: scale(1.12); }
+  58%, 86%  { opacity: 1; transform: scale(1); }
+  94%, 100% { opacity: 0; transform: scale(.92); }
+}
+@keyframes gcFlow {
+  0%, 100%  { opacity: .2; transform: translateX(-4px); }
+  45%       { opacity: 1; transform: translateX(4px); }
+}
+/* pixel values: the scan bar is 4px tall inside a 48px window,
+   so percentage translateY would barely move it */
+@keyframes gcScan {
+  0%, 28%    { opacity: 0; transform: translateY(0px); }
+  32%        { opacity: 1; transform: translateY(0px); }
+  56%        { opacity: 1; transform: translateY(44px); }
+  62%, 100%  { opacity: 0; transform: translateY(44px); }
+}
+.gc-row  { animation: gcRow 6s ease-in-out infinite; }
+.gc-cell { animation: gcCell 6s ease-in-out infinite; }
+.gc-flow { animation: gcFlow 6s ease-in-out infinite; }
+.gc-scan { animation: gcScan 6s ease-in-out infinite; }
+
+/* ---------- PROJECT 2: JSON FORMATTER ---------- */
+@keyframes jfMin {
+  0%        { opacity: 0; transform: scale(.96); }
+  6%, 26%   { opacity: 1; transform: scale(1); filter: blur(0px); }
+  34%       { opacity: 0; transform: scale(1.04); filter: blur(5px); }
+  100%      { opacity: 0; }
+}
+@keyframes jfLine {
+  0%, 34%   { opacity: 0; transform: translateY(7px); }
+  42%, 86%  { opacity: 1; transform: translateY(0); }
+  93%, 100% { opacity: 0; transform: translateY(-5px); }
+}
+@keyframes jfBadge {
+  0%, 66%   { opacity: 0; transform: scale(.7); }
+  73%       { opacity: 1; transform: scale(1.15); }
+  78%, 88%  { opacity: 1; transform: scale(1); }
+  95%, 100% { opacity: 0; transform: scale(.9); }
+}
+@keyframes jfCaret {
+  0%, 49%   { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+.jf-min   { animation: jfMin 6s ease-in-out infinite; }
+.jf-line  { animation: jfLine 6s ease-out infinite; }
+.jf-badge { animation: jfBadge 6s ease-out infinite; }
+.jf-caret { animation: jfCaret 1s steps(1) infinite; }
+
+/* ---------- PROJECT 3: GAMESDOM ---------- */
+@keyframes gdTile {
+  0%        { opacity: 0; transform: scale(.82); }
+  8%, 44%   { opacity: 1; transform: scale(1); }
+  54%, 88%  { opacity: 0; transform: scale(.9); }
+  100%      { opacity: 0; transform: scale(.82); }
+}
+@keyframes gdKeep {
+  0%        { opacity: 0; transform: scale(.82); }
+  8%, 44%   { opacity: 1; transform: scale(1); }
+  56%, 86%  { opacity: 1; transform: scale(1.08); }
+  94%, 100% { opacity: 0; transform: scale(.95); }
+}
+@keyframes gdPlaceholder { 0%, 26% { opacity: 1; } 32%, 100% { opacity: 0; } }
+@keyframes gdQuery       { 0%, 28% { opacity: 0; } 34%, 88% { opacity: 1; } 94%, 100% { opacity: 0; } }
+.gd-tile        { animation: gdTile 6s ease-in-out infinite; }
+.gd-keep        { animation: gdKeep 6s ease-in-out infinite; }
+.gd-placeholder { animation: gdPlaceholder 6s ease-in-out infinite; }
+.gd-query       { animation: gdQuery 6s ease-in-out infinite; }
+
+/* ---------- LAYOUT (kept in CSS, not Tailwind) ----------
+   These carry media queries, which inline styles can't express — and
+   this project's Tailwind build has been dropping some spacing/width
+   utilities, so classes here are the reliable route. */
+.rb-wrap  { top: -132px; right: 10%; }
+.exp-row  { gap: 48px; padding-top: 48px; padding-bottom: 64px; }
+.exp-date { width: 200px; flex-shrink: 0; padding-top: 10px; }
+
+/* ---------- NAV ---------- */
+html { scroll-behavior: smooth; }
+/* sections land below the fixed bar instead of under it */
+section[id] { scroll-margin-top: 72px; }
+.nav-bar   { height: 64px; padding: 0 24px; border-bottom: 1px solid transparent;
+             transition: background-color .4s ease, border-color .4s ease; }
+.nav-bar.is-scrolled { background-color: rgba(11,14,18,.8); border-color: #1c2128;
+                       backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+.nav-links { gap: 32px; }
+
+/* ---------- BRAND ----------
+   Blue-black with a light-blue (sky) accent. */
+.site      { background-color: #0b0e12; min-height: 100svh; }
+.site-glow { background:
+               radial-gradient(60% 45% at 50% -5%, rgba(14,165,233,.13), transparent 70%),
+               radial-gradient(40% 35% at 100% 100%, rgba(14,165,233,.06), transparent 70%); }
+
+/* ---------- PAGE LAYOUT ---------- */
+.page-wrap { max-width: 1120px; margin: 0 auto; padding-left: 24px; padding-right: 24px; }
+.page-top  { padding-top: 148px; padding-bottom: 120px; }
+
+/* ---------- BUTTONS ---------- */
+.btn       { display: inline-flex; align-items: center; gap: 8px; border-radius: 999px;
+             padding: 9px 18px; font-size: 14px; font-weight: 600; white-space: nowrap;
+             border: 1px solid transparent; transition: background-color .2s, border-color .2s, color .2s; }
+.btn-solid { background: #0ea5e9; color: #040d13; }
+.btn-solid:hover { background: #38bdf8; }
+.btn-ghost { border-color: #27272a; color: #e4e4e7; }
+.btn-ghost:hover { border-color: rgba(14,165,233,.6); color: #7dd3fc; }
+.btn-lg    { padding: 13px 24px; font-size: 15px; }
+.btn-sm    { padding: 6px 14px; font-size: 12px; }
+
+/* ---------- HOME / STORE ---------- */
+.home-hero     { padding-top: 168px; padding-bottom: 48px; }
+.store-section { padding-top: 96px; }
+.store-grid    { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin-top: 40px; }
+.store-card    { height: 100%; display: flex; flex-direction: column; border-radius: 18px; overflow: hidden;
+                 border: 1px solid #1f242a; background: rgba(20,24,29,.6); transition: border-color .3s, transform .3s; }
+.store-card:hover { border-color: rgba(14,165,233,.45); transform: translateY(-3px); }
+.store-shot    { display: block; aspect-ratio: 16 / 9; overflow: hidden; background: #111519; }
+.store-shot img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s ease; }
+.store-card:hover .store-shot img { transform: scale(1.03); }
+.store-body    { display: flex; flex-direction: column; gap: 10px; padding: 22px 24px 24px; flex: 1; }
+.store-head    { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.store-price   { padding: 3px 10px; border-radius: 999px; color: #e4e4e7; background: #1c2128; }
+.store-price.is-free { color: #040d13; background: #7dd3fc; }
+.store-links   { display: flex; flex-wrap: wrap; gap: 10px; margin-top: auto; padding-top: 8px; }
+.store-bundle  { display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap;
+                 margin-top: 28px; padding: 22px 26px; border-radius: 18px;
+                 border: 1px solid rgba(14,165,233,.35); background: rgba(14,165,233,.06); transition: border-color .3s; }
+.store-bundle:hover { border-color: rgba(14,165,233,.7); }
+
+/* ---------- ABOUT ---------- */
+.about-page   { max-width: 880px; }
+.about-head   { display: flex; align-items: center; gap: 36px; }
+
+/* profile card — flips on hover / tap */
+.profile-card  { width: 168px; height: 168px; flex-shrink: 0; perspective: 900px; padding: 0;
+                 background: none; border: 0; cursor: pointer; display: block; }
+.profile-inner { position: relative; display: block; width: 100%; height: 100%; transform-style: preserve-3d;
+                 transition: transform .7s cubic-bezier(.2,.7,.3,1); }
+.profile-card.is-flipped .profile-inner { transform: rotateY(180deg); }
+.profile-face  { position: absolute; inset: 0; display: block; overflow: hidden; border-radius: 999px;
+                 backface-visibility: hidden; -webkit-backface-visibility: hidden;
+                 border: 2px solid rgba(14,165,233,.5);
+                 box-shadow: 0 18px 40px rgba(0,0,0,.45), 0 0 0 6px rgba(14,165,233,.07); }
+.profile-face img, .profile-face video { width: 100%; height: 100%; object-fit: cover; display: block; }
+.profile-back  { transform: rotateY(180deg); border-color: rgba(56,189,248,.9); }
+.profile-hi    { position: absolute; left: 50%; bottom: 12px; transform: translateX(-50%); padding: 2px 9px; border-radius: 999px;
+                 background: rgba(11,14,18,.8); color: #7dd3fc; font-size: 12px; font-weight: 700; }
+/* JSON CSV card: promo video in a phone frame beside the animation */
+.jcv-stage  { position: absolute; inset: 0; }
+.jcv-laptop { position: absolute; left: 6%; top: 11%; width: 72%; }
+.jcv-screen { aspect-ratio: 16 / 10; border: 6px solid #1c1f22; border-bottom-width: 9px; border-radius: 10px 10px 0 0;
+              overflow: hidden; background: #0b0e12; box-shadow: 0 0 0 1px #2c3136; transition: box-shadow .3s; }
+.group:hover .jcv-screen { box-shadow: 0 0 0 1px rgba(14,165,233,.6); }
+.jcv-screen video { width: 100%; height: 100%; object-fit: cover; display: block; }
+.jcv-base   { height: 9px; margin: 0 -7%; border-radius: 0 0 10px 10px;
+              background: linear-gradient(#3a3f44, #24282c); box-shadow: 0 10px 24px rgba(0,0,0,.5); }
+.jcv-phone { position: absolute; top: 9%; bottom: 7%; right: 6%; aspect-ratio: 9 / 16; border-radius: 18px;
+             overflow: hidden; background: #0b0e12; border: 3px solid #27272a;
+             box-shadow: 0 16px 40px rgba(0,0,0,.5); transition: border-color .3s; }
+.group:hover .jcv-phone { border-color: rgba(14,165,233,.6); }
+.jcv-phone video { width: 100%; height: 100%; object-fit: cover; display: block; }
+.profile-card:focus-visible { outline: 2px solid #38bdf8; outline-offset: 6px; border-radius: 999px; }
+@media (prefers-reduced-motion: reduce) {
+  .profile-inner { transition: none; }
+}
+.about-block  { margin-top: 64px; }
+.about-story  { display: flex; flex-direction: column; gap: 20px; margin-top: 44px; max-width: 720px; }
+.stack-groups { display: grid; grid-template-columns: 1fr 1fr; gap: 32px 40px; }
+.stack-grid   { display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 10px; }
+.stack-tile   { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px;
+                min-height: 96px; padding: 14px 8px; border-radius: 14px; text-align: center;
+                background: #14181d; border: 1px solid #1f242b; color: #d4d4d8; font-size: 13px; line-height: 1.25;
+                transition: border-color .25s, transform .25s; }
+.stack-tile:hover { border-color: rgba(14,165,233,.5); transform: translateY(-2px); }
+
+/* ---------- MOBILE ---------- */
+@media (max-width: 767px) {
+  /* Date sits above the role on narrow screens, so a fixed 200px column
+     just adds dead space. */
+  .exp-date { width: auto; padding-top: 0; }
+  .exp-row  { gap: 18px; padding-top: 36px; padding-bottom: 44px; }
+  .nav-bar   { padding: 0 16px; }
+  .nav-links { gap: 16px; }
+  .store-grid { grid-template-columns: 1fr; gap: 22px; }
+  .home-hero  { padding-top: 128px; }
+  .page-top   { padding-top: 120px; }
+  .stack-groups { grid-template-columns: 1fr; gap: 28px; }
+  .stack-grid   { grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); }
+  .stack-tile   { min-height: 84px; font-size: 12px; }
+  .about-head { gap: 20px; }
+  .profile-card { width: 112px; height: 112px; }
+  .profile-hi   { font-size: 10px; bottom: 8px; }
+  .jcv-screen { border-width: 4px; border-bottom-width: 6px; border-radius: 7px 7px 0 0; }
+  .jcv-base   { height: 6px; }
+  .jcv-phone  { border-radius: 12px; border-width: 2px; }
+}
+/* the Store button is repeated in the hero, so it gives way first */
+@media (max-width: 420px) {
+  .nav-store { display: none; }
+}
+
+@media (max-width: 640px) {
+  /* The robot is 160px wide before scaling; at 1.3 on a 375px screen it
+     crowds the footer. Smaller scale means the feet land higher, so the
+     top offset shifts with it. */
+  .rb-wrap { top: -114px; right: 5%; }
+  .rb-pose { transform: rotateX(-8deg) rotateY(-18deg) scale(0.92); }
+  .rb-wrap:hover .rb-pose { transform: rotateX(-3deg) rotateY(0deg) scale(0.96); }
+  /* The tooltip is ~280px of nowrap text centred on the robot — it ran off
+     the right edge and caused horizontal scroll. Touch devices can't hover
+     it anyway, so it's no loss. */
+  .rb-tip { display: none; }
+}
+
+/* Static, fully legible fallback for reduced-motion users */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .rb-float, .rb-eye, .rb-wave, .rb-hand, .rb-armidle,
+  .gc-row, .gc-cell, .gc-flow, .gc-scan,
+  .jf-line, .jf-badge, .jf-caret,
+  .gd-tile, .gd-keep, .gd-placeholder {
+    animation: none !important; opacity: 1 !important; transform: none !important;
+  }
+  .jf-min, .gd-query { display: none !important; }
+  .cap { animation: none !important; opacity: 0 !important; }
+  .cap:last-child { opacity: 1 !important; }
+}
